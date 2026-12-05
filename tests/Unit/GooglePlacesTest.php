@@ -59,3 +59,18 @@ test('pagination links preserve filters and drop an incorrect upstream HTTP orig
     expect($html)->toContain('/businesses?search=Demo%20%26%20Shop&amp;page=3')
         ->not->toContain('wrong-host.test')->not->toContain('wire:click');
 });
+
+test('autocomplete maps Google predictions and forwards an optional billing session', function () {
+    $token = '550e8400-e29b-41d4-a716-446655440000';
+    Http::fake(['places.googleapis.com/*' => Http::response(['suggestions' => [
+        ['placePrediction' => ['placeId' => 'ChIJ_demo', 'structuredFormat' => [
+            'mainText' => ['text' => 'Demo Shop'], 'secondaryText' => ['text' => 'Kanpur, India'],
+        ]]],
+        ['queryPrediction' => ['text' => ['text' => 'ignore query predictions']]],
+    ]])]);
+    expect(app(GooglePlacesService::class)->suggest('Demo Shop', $token))->toBe([
+        ['place_id' => 'ChIJ_demo', 'name' => 'Demo Shop', 'address' => 'Kanpur, India'],
+    ]);
+    Http::assertSent(fn ($r) => str_ends_with($r->url(), 'places:autocomplete')
+        && $r['sessionToken'] === $token && $r['includedRegionCodes'] === ['in']);
+});

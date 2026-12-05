@@ -17,10 +17,18 @@ class GooglePlacesController extends Controller
             ->header('Cache-Control', 'private, no-store');
     }
 
+    public function suggest(Request $request, GooglePlacesService $places)
+    {
+        if (is_string($request->input('q'))) $request->merge(['q' => trim($request->input('q'))]);
+        $data = $request->validate(['q' => ['required', 'string', 'min:3', 'max:200'], 'session_token' => ['nullable', 'uuid']]);
+        return response()->json(['data' => $places->suggest($data['q'], $data['session_token'] ?? null), 'attribution' => 'Google Maps'])
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function details(Request $request, GooglePlacesService $places)
     {
-        $data = $request->validate(['place_id' => ['required', 'string', 'max:255', 'regex:/^[A-Za-z0-9_-]+$/']]);
-        return response()->json(['data' => $places->details($data['place_id']), 'attribution' => 'Google Maps'])
+        $data = $request->validate(['place_id' => ['required', 'string', 'max:255', 'regex:/^[A-Za-z0-9_-]+$/'], 'session_token' => ['nullable', 'uuid']]);
+        return response()->json(['data' => $places->details($data['place_id'], $data['session_token'] ?? null), 'attribution' => 'Google Maps'])
             ->header('Cache-Control', 'private, no-store');
     }
 }

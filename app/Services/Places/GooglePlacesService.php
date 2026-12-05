@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 class GooglePlacesService
 {
-    private function call(string $path, string $fields, ?array $body = null): array
+    private function call(string $path, string $fields, ?array $body = null, array $query = []): array
     {
         abort_unless(config('google_places.enabled') && config('google_places.key'), 503,
             'Google business search is not configured. You can enter details manually.');
@@ -22,7 +22,7 @@ class GooglePlacesService
             ]);
             $url = 'https://places.googleapis.com/v1/'.$path;
             $response = $body === null
-                ? $http->get($url, ['languageCode' => config('google_places.language')])
+                ? $http->get($url, array_merge(['languageCode' => config('google_places.language')], $query))
                 : $http->post($url, $body);
         } catch (ConnectionException $e) {
             // Do not log the outgoing request, which carries the server API key.
@@ -50,10 +50,25 @@ class GooglePlacesService
         ], $result['places'] ?? []);
     }
 
-    public function details(string $id): array
+    public function suggest(string $query, ?string $sessionToken = null): array
+    {
+        $body = ['input' => $query, 'includedRegionCodes' => ['in'], 'languageCode' => config('google_places.language')];
+        if ($sessionToken) $body['sessionToken'] = $sessionToken;
+        $result = $this->call('places:autocomplete', 'suggestions.placePrediction.placeId,suggestions.placePrediction.structuredFormat', $body);
+        $rows = [];
+        foreach ($result['suggestions'] ?? [] as $suggestion) {
+            $p = $suggestion['placePrediction'] ?? null;
+            if (empty($p['placeId'])) continue;
+            $rows[] = ['place_id' => $p['placeId'], 'name' => $p['structuredFormat']['mainText']['text'] ?? '',
+                'address' => $p['structuredFormat']['secondaryText']['text'] ?? ''];
+        }
+        return array_slice($rows, 0, 5);
+    }
+
+    public function details(string $id, ?string $sessionToken = null): array
     {
         $p = $this->call('places/'.rawurlencode($id),
-            'id,displayName,formattedAddress,addressComponents,location,nationalPhoneNumber,internationalPhoneNumber,websiteUri,regularOpeningHours,googleMapsUri,businessStatus');
+            'id,displayName,formattedAddress,addressComponents,location,nationalPhoneNumber,internationalPhoneNumber,websiteUri,regularOpeningHours,googleMapsUri,businessStatus', null, $sessionToken ? ['sessionToken' => $sessionToken] : []);
         $components = $p['addressComponents'] ?? [];
         $component = function (string $type, string $field = 'longText') use ($components): ?string {
             foreach ($components as $part) {

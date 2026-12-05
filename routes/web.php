@@ -80,6 +80,8 @@ use App\Http\Controllers\TenantCatalogController;
 use App\Http\Middleware\GrowyaSuperAdminOnly;
 use Illuminate\Support\Facades\Route;
 
+Route::get('business-places/suggest', [\App\Http\Controllers\GooglePlacesController::class, 'suggest'])->middleware(['auth', 'throttle:60,1'])->name('places.suggest');
+
 Route::middleware(['auth', 'throttle:20,1'])->group(function () {
     Route::get('business-places/search', [\App\Http\Controllers\GooglePlacesController::class, 'search'])->name('places.search');
     Route::get('business-places/details', [\App\Http\Controllers\GooglePlacesController::class, 'details'])->name('places.details');
@@ -370,11 +372,7 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('admin/business-ownership/{business}', [GrowyaBusinessOwnershipController::class, 'update'])
         ->middleware('throttle:10,1')->name('growya.ownership.update');
 
-    Route::get('/users', function () {
-        abort_unless(auth()->user()?->hasRole('super_admin', 'web'), 403);
-
-        return view('users.index');
-    })->name('users.index');
+    Route::resource('users', \App\Http\Controllers\AdminUserController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
 
     Route::get('my-orders/{order}/payment', [GrowyaPaymentController::class, 'customerIndex'])->name('growya.payments.customer');
     Route::post('my-orders/{order}/payment', [GrowyaPaymentController::class, 'submit'])->middleware('throttle:5,1')->name('growya.payments.submit');

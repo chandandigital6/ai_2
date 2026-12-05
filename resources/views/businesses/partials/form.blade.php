@@ -35,7 +35,8 @@
         @foreach (['latitude' => 'Latitude', 'longitude' => 'Longitude'] as $coordinate => $label)
             <label class="block space-y-1.5"><span class="text-sm font-medium">{{ $label }}</span>
                 <input name="{{ $coordinate }}" type="number" step="any"
-                    min="{{ $coordinate === 'latitude' ? -90 : -180 }}" max="{{ $coordinate === 'latitude' ? 90 : 180 }}"
+                    min="{{ $coordinate === 'latitude' ? -90 : -180 }}"
+                    max="{{ $coordinate === 'latitude' ? 90 : 180 }}"
                     value="{{ old($coordinate, $business->$coordinate ?? '') }}"
                     class="w-full rounded-xl border px-3 py-2.5 dark:bg-zinc-800">
             </label>
