@@ -130,7 +130,7 @@
             </div>
 
             @if($referrals->hasPages())
-                <div class="pt-2">{{ $referrals->links() }}</div>
+                <div class="pt-2">{{ $referrals->withQueryString()->links('pagination.growya') }}</div>
             @endif
         </div>
 

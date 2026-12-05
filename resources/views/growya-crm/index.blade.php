@@ -113,7 +113,7 @@
             </table>
         </div>
 
-        {{ $contacts->links() }}
+        {{ $contacts->withQueryString()->links('pagination.growya') }}
 
         <form class="flex flex-wrap items-center gap-3 rounded-xl border p-4 dark:border-zinc-700" method="POST"
             enctype="multipart/form-data" action="{{ route('growya.crm.import', $business) }}">

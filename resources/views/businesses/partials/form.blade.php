@@ -29,13 +29,24 @@
         @method('PUT')
     @endif
 
+    <x-growya.place-search />
+    <input type="hidden" name="google_place_id" value="{{ old('google_place_id', $business->google_place_id ?? '') }}">
     <div class="grid gap-5 md:grid-cols-2">
+        @foreach (['latitude' => 'Latitude', 'longitude' => 'Longitude'] as $coordinate => $label)
+            <label class="block space-y-1.5"><span class="text-sm font-medium">{{ $label }}</span>
+                <input name="{{ $coordinate }}" type="number" step="any"
+                    min="{{ $coordinate === 'latitude' ? -90 : -180 }}" max="{{ $coordinate === 'latitude' ? 90 : 180 }}"
+                    value="{{ old($coordinate, $business->$coordinate ?? '') }}"
+                    class="w-full rounded-xl border px-3 py-2.5 dark:bg-zinc-800">
+            </label>
+        @endforeach
 
         @foreach ([
         'name' => 'Business Name *',
         'phone' => 'Phone',
         'whatsapp' => 'WhatsApp',
         'email' => 'Email',
+        'website' => 'Website',
         'pincode' => 'Pincode',
         'gst_number' => 'GST Number',
         'upi_id' => 'UPI ID',

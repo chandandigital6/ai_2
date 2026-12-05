@@ -13,6 +13,7 @@
         <form action="{{ route('growya.nearby.location.update', $business) }}" method="POST"
             class="space-y-4 rounded-2xl border p-5">
             @csrf @method('PATCH')
+            <x-growya.place-search />
             <label class="block">Latitude <input name="latitude" type="number" step="any" min="-90"
                     max="90" required value="{{ old('latitude', $business->latitude) }}"
                     class="mt-1 w-full rounded-xl border px-3 py-2 dark:bg-zinc-900"></label>

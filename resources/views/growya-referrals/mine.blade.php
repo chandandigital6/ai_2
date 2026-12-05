@@ -92,7 +92,7 @@
                 </div>
             </div>
             @if($records->hasPages())
-                <div class="pt-2">{{ $records->links() }}</div>
+                <div class="pt-2">{{ $records->withQueryString()->links('pagination.growya') }}</div>
             @endif
         </div>
 

@@ -121,6 +121,6 @@
             @endforelse
         </div>
 
-        {{ $threads->links() }}
+        {{ $threads->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

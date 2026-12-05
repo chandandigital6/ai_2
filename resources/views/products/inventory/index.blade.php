@@ -353,7 +353,7 @@
             </table>
         </div>
 
-        {{ $movements->links() }}
+        {{ $movements->withQueryString()->links('pagination.growya') }}
     </div>
 
 </div>

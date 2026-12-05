@@ -94,7 +94,7 @@
                 </tbody>
             </table>
         </div>
-        {{ $leads->links() }}
+        {{ $leads->withQueryString()->links('pagination.growya') }}
         <h2 class="text-lg font-semibold">Recent Targets</h2>
         <div class="overflow-x-auto rounded-xl border">
             <table class="w-full text-sm">

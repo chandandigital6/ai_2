@@ -163,7 +163,7 @@
         </table>
     </div>
 
-    {{ $tags->links() }}
+    {{ $tags->withQueryString()->links('pagination.growya') }}
 
 </div>
 

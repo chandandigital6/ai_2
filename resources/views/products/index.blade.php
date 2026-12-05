@@ -201,7 +201,7 @@
             </table>
         </div>
 
-        {{ $products->links() }}
+        {{ $products->withQueryString()->links('pagination.growya') }}
 
     </div>
 

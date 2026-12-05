@@ -133,7 +133,7 @@
                     @endif
             </article>@empty<p>No package requests found.</p>
             @endforelse
-            {{ $requests->links() }}
+            {{ $requests->withQueryString()->links('pagination.growya') }}
         </section>
     </div>
     <script src="{{ asset('js/growya-ai.js') }}?v=20261020-ai3" data-navigate-once></script>

@@ -228,7 +228,7 @@
         </table>
     </div>
 
-    {{ $services->links() }}
+    {{ $services->withQueryString()->links('pagination.growya') }}
 
 </div>
 

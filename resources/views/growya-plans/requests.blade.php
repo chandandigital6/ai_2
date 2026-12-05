@@ -148,7 +148,7 @@
         </div>
 
         <div style="margin-top:1.5rem;">
-            {{ $subscriptions->links() }}
+            {{ $subscriptions->withQueryString()->links('pagination.growya') }}
         </div>
     </div>
 </x-layouts::app>

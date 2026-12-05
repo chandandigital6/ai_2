@@ -19,5 +19,5 @@
 @elseif($r->status==='approved')<p class="rounded-lg bg-amber-50 p-3 text-sm">This order is not marked Paid. Resolve any COD/cash settlement manually before recording a refund. Delivered returns require manual inventory inspection and adjustment.</p>@endif
 </article>
 @empty<p class="rounded-xl border p-6 text-zinc-500">No requests found.</p>@endforelse
-{{ $requests->links() }}
+{{ $requests->withQueryString()->links('pagination.growya') }}
 </div></x-layouts::app>

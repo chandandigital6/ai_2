@@ -160,7 +160,7 @@
             @endforelse
         </div>
 
-        <div class="mt-8">{{ $results->withQueryString()->links() }}</div>
+        <div class="mt-8">{{ $results->withQueryString()->links('pagination.growya') }}</div>
     </main>
 
     @include('public.partials.site-footer')

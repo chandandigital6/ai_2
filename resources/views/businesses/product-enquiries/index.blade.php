@@ -42,6 +42,6 @@
                     @endforelse
                 </tbody>
             </table>
-        </div>{{ $enquiries->links() }}
+        </div>{{ $enquiries->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

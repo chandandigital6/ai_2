@@ -125,6 +125,6 @@
             </table>
         </div>
 
-        {{ $tickets->links() }}
+        {{ $tickets->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

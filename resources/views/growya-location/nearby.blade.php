@@ -296,7 +296,7 @@
             @endforelse
         </div>
 
-        {{ $businesses->links() }}
+        {{ $businesses->withQueryString()->links('pagination.growya') }}
     </main>
 
     <script>

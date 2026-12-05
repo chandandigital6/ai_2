@@ -45,7 +45,7 @@
                     @include('public.offers.partials.offer-card')
                 @endforeach
             </div>
-            {{ $offers->links() }}
+            {{ $offers->withQueryString()->links('pagination.growya') }}
         @endif
     </main>
     @include('public.partials.site-footer')

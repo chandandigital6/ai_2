@@ -57,6 +57,6 @@
             @empty<div class="rounded-xl border bg-white p-10 text-zinc-500 md:col-span-2 lg:col-span-3">No active
                     offers at the moment.</div>
             @endforelse
-        </div>{{ $offers->links() }}
+        </div>{{ $offers->withQueryString()->links('pagination.growya') }}
     </div>
 @endsection

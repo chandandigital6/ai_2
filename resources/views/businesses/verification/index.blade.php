@@ -181,7 +181,7 @@
 
     </div>
 
-    {{ $businesses->links() }}
+    {{ $businesses->withQueryString()->links('pagination.growya') }}
 
 </div>
 

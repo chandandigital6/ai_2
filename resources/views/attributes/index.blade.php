@@ -272,7 +272,7 @@
 
     </div>
 
-    {{ $attributes->links() }}
+    {{ $attributes->withQueryString()->links('pagination.growya') }}
 
 </div>
 

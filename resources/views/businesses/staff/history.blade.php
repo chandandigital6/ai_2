@@ -21,6 +21,6 @@
             </tbody>
         </table>
     </div>
-    {{ $audits->links() }}
+    {{ $audits->withQueryString()->links('pagination.growya') }}
 </div>
 </x-layouts::app>

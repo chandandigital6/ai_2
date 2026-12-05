@@ -46,7 +46,7 @@
                 </div>
             @endforelse
         </div>
-        <div class="mt-8">{{ $following->links() }}</div>
+        <div class="mt-8">{{ $following->withQueryString()->links('pagination.growya') }}</div>
     </main>
 @include('public.partials.site-footer')
 </body>

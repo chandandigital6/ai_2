@@ -12,6 +12,8 @@ Route::prefix('v1')->group(function () {
     Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('api.v1.auth.register');
     Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('api.v1.auth.login');
     Route::middleware(['auth:sanctum', EnsureActiveAccount::class, RequireGrowyaToken::class])->group(function () {
+        Route::get('business-places/search', [\App\Http\Controllers\GooglePlacesController::class, 'search'])->middleware('throttle:20,1')->name('api.v1.places.search');
+        Route::get('business-places/details', [\App\Http\Controllers\GooglePlacesController::class, 'details'])->middleware('throttle:20,1')->name('api.v1.places.details');
         Route::get('users', [AccountController::class, 'users'])->name('api.v1.users.index');
         Route::post('users', [AccountController::class, 'createUser'])->name('api.v1.users.store');
         Route::patch('users/{user}', [AccountController::class, 'updateUser'])->name('api.v1.users.update');

@@ -80,6 +80,11 @@ use App\Http\Controllers\TenantCatalogController;
 use App\Http\Middleware\GrowyaSuperAdminOnly;
 use Illuminate\Support\Facades\Route;
 
+Route::middleware(['auth', 'throttle:20,1'])->group(function () {
+    Route::get('business-places/search', [\App\Http\Controllers\GooglePlacesController::class, 'search'])->name('places.search');
+    Route::get('business-places/details', [\App\Http\Controllers\GooglePlacesController::class, 'details'])->name('places.details');
+});
+
 Route::get('nearby-businesses', [GrowyaNearbyController::class, 'index'])->name('growya.nearby.index');
 
 Route::get('my-referrals', [GrowyaReferralController::class, 'mine'])->middleware('auth')->name('growya.referrals.mine');

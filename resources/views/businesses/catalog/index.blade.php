@@ -75,6 +75,6 @@
         @empty <div class="rounded-2xl border border-dashed p-10 text-center text-zinc-500">No custom
                 {{ $kind }} yet.</div>
         @endforelse
-        {{ $items->links() }}
+        {{ $items->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

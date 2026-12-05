@@ -43,6 +43,6 @@
             </ol>
         </section>
 
-        {{ $logs->links() }}
+        {{ $logs->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

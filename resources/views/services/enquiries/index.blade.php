@@ -194,7 +194,7 @@
             </table>
         </div>
 
-        {{ $enquiries->links() }}
+        {{ $enquiries->withQueryString()->links('pagination.growya') }}
 
     </div>
 

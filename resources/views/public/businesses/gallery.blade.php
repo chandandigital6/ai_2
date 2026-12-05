@@ -71,7 +71,7 @@
 
         </div>
 
-        {{ $gallery->links() }}
+        {{ $gallery->withQueryString()->links('pagination.growya') }}
 
     @else
 

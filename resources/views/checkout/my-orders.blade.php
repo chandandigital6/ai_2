@@ -61,7 +61,7 @@
             </div>
         </section>
 
-        {{ $orders->links() }}
+        {{ $orders->withQueryString()->links('pagination.growya') }}
     </div>
 </div>
 @endsection

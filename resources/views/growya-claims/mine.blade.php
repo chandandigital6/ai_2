@@ -71,6 +71,6 @@
             </table>
         </div>
 
-        {{ $claims->links() }}
+        {{ $claims->withQueryString()->links('pagination.growya') }}
     </main>
 </x-layouts::app>

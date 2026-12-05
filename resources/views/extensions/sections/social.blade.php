@@ -103,7 +103,7 @@
             @if($canManage)<div class="sp-row">@if(in_array($post->overall_status,['draft','cancelled']))<form method="POST" action="{{ route('extensions.social.publish',[$business,$post]) }}">@csrf<button type="submit" class="g-btn g-btn-primary">Publish now</button></form>@elseif($post->overall_status === 'queued')<form method="POST" action="{{ route('extensions.social.cancel',[$business,$post]) }}">@csrf<button type="submit" class="g-btn g-btn-secondary">Cancel queued post</button></form>@endif</div>@endif
         </article>
         @empty<div class="sp-empty-history"><h3>Your first post starts here</h3><p>Connect an account, write a caption and save a draft or publish.</p></div>@endforelse
-        {{ $data['posts']->links() }}
+        {{ $data['posts']->withQueryString()->links('pagination.growya') }}
         @if($data['posts']->contains(fn($p) => $p->overall_status === 'queued'))<p class="sp-help">Stuck in Queued? The server needs the social queue worker and the minute scheduler running.</p>@endif
     </section>
     <div class="sp-toast" role="alert" data-social-toast hidden></div>

@@ -104,6 +104,6 @@
             </table>
         </div>
     </section>
-    {{ $businesses->links() }}
+    {{ $businesses->withQueryString()->links('pagination.growya') }}
 </div>
 </x-layouts::app>

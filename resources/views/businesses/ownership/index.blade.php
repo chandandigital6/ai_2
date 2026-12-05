@@ -32,6 +32,6 @@
                 <p class="p-8 text-center text-zinc-500">No businesses found.</p>
             @endforelse
         </div>
-        {{ $businesses->links() }}
+        {{ $businesses->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

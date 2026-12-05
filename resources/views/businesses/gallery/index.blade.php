@@ -209,7 +209,7 @@
         </div>
 
         <div>
-            {{ $galleries->withQueryString()->links() }}
+            {{ $galleries->withQueryString()->links('pagination.growya') }}
         </div>
 
     </div>

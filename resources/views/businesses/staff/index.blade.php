@@ -30,6 +30,6 @@
         @else <p class="mt-4 text-sm text-zinc-500">{{ $member->role === 'owner' ? 'The recorded owner has full business access and is protected.' : $member->permissions->pluck('name')->join(', ') }}</p>@endif
         </details>
     @empty <p class="rounded-xl border p-6">No team members yet.</p>@endforelse</div>
-    {{ $staff->links() }}
+    {{ $staff->withQueryString()->links('pagination.growya') }}
 </div>
 </x-layouts::app>

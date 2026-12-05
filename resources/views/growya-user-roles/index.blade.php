@@ -58,7 +58,7 @@
                 <div class="rounded-xl border border-zinc-200 p-8 text-center text-zinc-500">No users found.</div>
             @endforelse
         </div>
-        {{ $users->links() }}
+        {{ $users->withQueryString()->links('pagination.growya') }}
         <p class="text-xs leading-relaxed text-zinc-500">Global Spatie permissions are inherited from the selected role. Business approval and business-specific membership/permissions remain separate; assigning the owner role does not approve a business.</p>
     </div>
 </x-layouts::app>

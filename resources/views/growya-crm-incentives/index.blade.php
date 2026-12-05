@@ -274,7 +274,7 @@
                     </tbody>
                 </table>
             </div>
-            {{ $claims->links() }}
+            {{ $claims->withQueryString()->links('pagination.growya') }}
         </div>
 
         @if ($manager)

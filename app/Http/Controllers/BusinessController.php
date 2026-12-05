@@ -260,6 +260,10 @@ class BusinessController extends Controller
             'whatsapp' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:2000'],
             'pincode' => ['nullable', 'string', 'max:12'],
+            'website' => ['nullable', 'url:http,https', 'max:2048'],
+            'google_place_id' => ['nullable', 'string', 'max:255', 'regex:/^[A-Za-z0-9_-]+$/'],
+            'latitude' => ['nullable', 'required_with:longitude', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'required_with:latitude', 'numeric', 'between:-180,180'],
 
             'country_id' => [
                 'required',

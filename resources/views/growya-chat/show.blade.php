@@ -235,5 +235,5 @@
         </details>
     </div>
 
-    <script src="{{ asset('growya-ui/chat.js') }}?v=20261023-1" defer></script>
+    <script src="{{ asset('growya-ui/chat.js') }}?v=20261026-1" defer></script>
 </x-layouts::app>

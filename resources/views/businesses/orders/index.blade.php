@@ -108,6 +108,6 @@
             @endforelse
         </div>
 
-        {{ $orders->links() }}
+        {{ $orders->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

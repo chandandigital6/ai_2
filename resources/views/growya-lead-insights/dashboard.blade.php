@@ -46,6 +46,6 @@
         <table class="min-w-full text-left text-sm"><thead class="bg-zinc-100 dark:bg-zinc-900"><tr><th class="p-3">Date</th><th class="p-3">Source</th><th class="p-3">Business</th><th class="p-3">Customer</th><th class="p-3">Status</th><th class="p-3">Assigned</th></tr></thead>
         <tbody>@forelse($rows as $row)<tr class="border-t dark:border-zinc-800"><td class="p-3">{{ $row->created_at }}</td><td class="p-3">{{ $row->source }} #{{ $row->source_id }}</td><td class="p-3">#{{ $row->business_id }}</td><td class="p-3">{{ $row->customer_name ?: ($row->customer_id ? 'User #'.$row->customer_id : 'Not linked') }}</td><td class="p-3">{{ $row->raw_status }}</td><td class="p-3">{{ $row->assigned_user_id ?: '—' }}</td></tr>@empty<tr><td colspan="6" class="p-6 text-center">No leads for selected filters.</td></tr>@endforelse</tbody></table>
     </section>
-    {{ $rows->links() }}
+    {{ $rows->withQueryString()->links('pagination.growya') }}
 </div>
 </x-layouts::app>

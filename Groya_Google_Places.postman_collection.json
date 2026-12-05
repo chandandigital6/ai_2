@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "Groya Google Places Setup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://groya.in/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "place_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Search Google businesses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/business-places/search?q=Real%20Victory%20Groups%20Kanpur"
+      }
+    },
+    {
+      "name": "Fetch selected business details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/business-places/details?place_id={{place_id}}"
+      }
+    }
+  ]
+}

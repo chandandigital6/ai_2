@@ -73,6 +73,6 @@
                                 class="g-btn g-btn-secondary">Delete</button></form>
                     @endif
                 </section>
-            @endforeach {{ $rows->links() }}
+            @endforeach {{ $rows->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

@@ -126,6 +126,6 @@
             @endforelse
         </div>
 
-        {{ $submissions->links() }}
+        {{ $submissions->withQueryString()->links('pagination.growya') }}
     </div>
 </x-layouts::app>

@@ -110,7 +110,7 @@
             </div>
         @endforelse
 
-        <div>{{ $reviews->links() }}</div>
+        <div>{{ $reviews->withQueryString()->links('pagination.growya') }}</div>
     </div>
 
 </x-layouts::app>

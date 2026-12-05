@@ -57,6 +57,13 @@ class AppServiceProvider extends ServiceProvider
                 : null;
         });
 
+        if ($this->app->isProduction() && parse_url((string) config('app.url'), PHP_URL_SCHEME) === 'https') {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
+        // Use the URL generator's configured scheme for API paginator metadata too.
+        \Illuminate\Pagination\Paginator::currentPathResolver(fn () => app('url')->current());
+
         $this->configureDefaults();
 
         Business::observe(GrowyaEventNotificationObserver::class);

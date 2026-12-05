@@ -117,7 +117,7 @@
             </table>
         </section>
 
-        {{ $docs->links() }}
+        {{ $docs->withQueryString()->links('pagination.growya') }}
 
         {{-- Unissued (admin only) --}}
         @if ($unissued)
@@ -171,7 +171,7 @@
                     </table>
                 </div>
 
-                {{ $unissued->links() }}
+                {{ $unissued->withQueryString()->links('pagination.growya') }}
             </section>
         @endif
     </main>

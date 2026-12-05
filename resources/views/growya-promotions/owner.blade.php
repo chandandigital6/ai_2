@@ -166,7 +166,7 @@
             </div>
 
             <div style="margin-top:1.25rem;">
-                {{ $promotions->links() }}
+                {{ $promotions->withQueryString()->links('pagination.growya') }}
             </div>
         </section>
     </div>

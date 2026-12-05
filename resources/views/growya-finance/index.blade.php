@@ -142,7 +142,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-4">{{ $entries->links() }}</div>
+            <div class="mt-4">{{ $entries->withQueryString()->links('pagination.growya') }}</div>
         </section>
     </div>
 </x-layouts::app>

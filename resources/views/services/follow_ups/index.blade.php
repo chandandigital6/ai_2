@@ -266,7 +266,7 @@
         </table>
     </div>
 
-    {{ $followUps->links() }}
+    {{ $followUps->withQueryString()->links('pagination.growya') }}
 
 </div>
 
