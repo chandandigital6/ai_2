@@ -21,6 +21,16 @@ class Business extends Model
 
     protected $guarded = ['id'];
 
+    protected $appends = ['public_share_url'];
+
+    public function getPublicShareUrlAttribute(): ?string
+    {
+        if ($this->business_username) {
+            return route('business.share', ['username' => $this->business_username]);
+        }
+        return $this->slug ? route('public.business.home', $this->slug) : null;
+    }
+
     protected function casts(): array
     {
         return [

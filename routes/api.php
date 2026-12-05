@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('user', [AuthController::class, 'me'])->middleware(['auth:sanctum', EnsureActiveAccount::class]);
 Route::prefix('v1')->group(function () {
+    Route::get('business-by-username/{username}', [\App\Http\Controllers\BusinessShareController::class, 'resolve'])->where('username', '[A-Za-z0-9_-]{3,30}')->middleware('throttle:60,1')->name('api.v1.business.share');
     Route::get('locations/{kind}', [AccountController::class, 'locations'])->whereIn('kind', ['countries', 'states', 'cities'])->middleware('throttle:60,1')->name('api.v1.locations');
     Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('api.v1.auth.register');
     Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('api.v1.auth.login');

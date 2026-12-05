@@ -66,6 +66,13 @@ class BusinessController extends Controller
         Gate::authorize('create', Business::class);
 
         $data = $this->validated($request);
+        $request->validate(['submit_kyc' => ['sometimes', 'boolean']]);
+        $withKyc = $request->boolean('submit_kyc') || $request->has('documents') || $request->hasFile('documents');
+        $kycService = app(\App\Services\GrowyaKycSubmissionService::class);
+        if ($withKyc) {
+            $kycService->validateData($request, 2);
+        }
+        $data['business_username'] = $data['business_username'] ?? ('biz-'.strtolower((string) Str::ulid()));
         $user = $request->user();
 
         $ownerId = $user->id;
@@ -86,13 +93,19 @@ class BusinessController extends Controller
         unset($data['logo'], $data['cover']);
 
         $uploadedPaths = [];
+        $privatePaths = [];
+        $kycSubmission = null;
 
         try {
             $business = DB::transaction(function () use (
                 $data,
                 $ownerId,
                 $request,
-                &$uploadedPaths
+                &$uploadedPaths,
+                &$privatePaths,
+                &$kycSubmission,
+                $withKyc,
+                $kycService
             ) {
                 $slug = (Str::slug($data['name']) ?: 'business')
                     .'-'.strtolower((string) Str::ulid());
@@ -132,11 +145,23 @@ class BusinessController extends Controller
                     'joined_at' => now(),
                 ]);
 
+                if ($withKyc) {
+                    $kycSubmission = $kycService->submit($request, $business, 2, $privatePaths);
+                }
+
                 return $business;
             });
         } catch (\Throwable $e) {
             Storage::disk('public')->delete($uploadedPaths);
+            Storage::disk('local')->delete($privatePaths);
+            if ($e instanceof \Illuminate\Database\UniqueConstraintViolationException && str_contains($e->getMessage(), 'business_username')) {
+                throw ValidationException::withMessages(['business_username' => 'This business username is already taken.']);
+            }
             throw $e;
+        }
+
+        if ($kycSubmission) {
+            $kycService->notify($business, $kycSubmission);
         }
 
         return redirect()
@@ -171,7 +196,7 @@ class BusinessController extends Controller
     {
         Gate::authorize('update', $business);
 
-        $data = $this->validated($request);
+        $data = $this->validated($request, $business);
 
         unset($data['logo'], $data['cover']);
 
@@ -228,8 +253,14 @@ class BusinessController extends Controller
         return redirect()->route('businesses.index')->with('success', 'Business moved to trash.');
     }
 
-    private function validated(Request $request): array
+    private function validated(Request $request, ?Business $business = null): array
     {
+        if ($request->filled('business_username') && is_string($request->input('business_username'))) {
+            $request->merge(['business_username' => strtolower(trim($request->input('business_username')))]);
+        }
+        if ($business?->business_username && $request->filled('business_username') && $request->input('business_username') !== $business->business_username) {
+            throw ValidationException::withMessages(['business_username' => 'Your business username cannot be changed after it is saved.']);
+        }
         $india = Country::query()
             ->where('iso_code', 'IND')
             ->where('is_active', true)
@@ -241,6 +272,7 @@ class BusinessController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'business_username' => ['nullable', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9][a-z0-9_-]*$/', Rule::unique('businesses', 'business_username')->ignore($business?->id)],
 
             'description' => [
                 'nullable',
@@ -326,6 +358,9 @@ class BusinessController extends Controller
                 ]);
         }
 
+        if ($business?->business_username) {
+            unset($data['business_username']); // Omission/null must not erase an existing share ID.
+        }
         $data['cod_enabled'] = $request->boolean('cod_enabled');
         $data['upi_enabled'] = $request->boolean('upi_enabled');
 

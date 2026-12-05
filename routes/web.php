@@ -80,6 +80,8 @@ use App\Http\Controllers\TenantCatalogController;
 use App\Http\Middleware\GrowyaSuperAdminOnly;
 use Illuminate\Support\Facades\Route;
 
+Route::get('biz/{username}', [\App\Http\Controllers\BusinessShareController::class, 'open'])->where('username', '[A-Za-z0-9_-]{3,30}')->name('business.share');
+
 Route::get('business-places/suggest', [\App\Http\Controllers\GooglePlacesController::class, 'suggest'])->middleware(['auth', 'throttle:60,1'])->name('places.suggest');
 
 Route::middleware(['auth', 'throttle:20,1'])->group(function () {
