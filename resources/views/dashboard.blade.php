@@ -1,57 +1,57 @@
 <x-layouts::app :title="__('Dashboard')">
 
-{{-- <x-growya-notification-bell /> --}}
+    {{-- <x-growya-notification-bell /> --}}
 
-<x-growya-live-notification-bell />
-   
-   @php
-    $showroomLive = $business && $business->status === 'active' && $business->verification_status === 'approved';
+    <x-growya-live-notification-bell />
 
-    $statCards = [
-        [
-            'label' => 'Showroom Visits',
-            'value' => $stats['views'],
-            'icon' => 'building-storefront',
-            'hint' => 'Recorded business views',
-        ],
-        [
-            'label' => 'Followers',
-            'value' => $stats['followers'],
-            'icon' => 'users',
-            'hint' => 'Recorded follower count',
-        ],
-    ];
+    @php
+        $showroomLive = $business && $business->status === 'active' && $business->verification_status === 'approved';
 
-    if ($canProducts) {
-        $statCards[] = [
-            'label' => 'Products',
-            'value' => $stats['products'],
-            'icon' => 'cube',
-            'hint' => 'All your products',
+        $statCards = [
+            [
+                'label' => 'Showroom Visits',
+                'value' => $stats['views'],
+                'icon' => 'building-storefront',
+                'hint' => 'Recorded business views',
+            ],
+            [
+                'label' => 'Followers',
+                'value' => $stats['followers'],
+                'icon' => 'users',
+                'hint' => 'Recorded follower count',
+            ],
         ];
-    }
 
-    if ($canServices) {
-        $statCards[] = [
-            'label' => 'Services',
-            'value' => $stats['services'],
-            'icon' => 'briefcase',
-            'hint' => 'All your services',
-        ];
-        $statCards[] = [
-            'label' => 'Service Enquiries',
-            'value' => $stats['enquiries'],
-            'icon' => 'inbox',
-            'hint' => 'All enquiries',
-        ];
-        $statCards[] = [
-            'label' => 'Open Appointments',
-            'value' => $stats['appointments'],
-            'icon' => 'calendar-days',
-            'hint' => 'Pending & confirmed',
-        ];
-    }
-@endphp
+        if ($canProducts) {
+            $statCards[] = [
+                'label' => 'Products',
+                'value' => $stats['products'],
+                'icon' => 'cube',
+                'hint' => 'All your products',
+            ];
+        }
+
+        if ($canServices) {
+            $statCards[] = [
+                'label' => 'Services',
+                'value' => $stats['services'],
+                'icon' => 'briefcase',
+                'hint' => 'All your services',
+            ];
+            $statCards[] = [
+                'label' => 'Service Enquiries',
+                'value' => $stats['enquiries'],
+                'icon' => 'inbox',
+                'hint' => 'All enquiries',
+            ];
+            $statCards[] = [
+                'label' => 'Open Appointments',
+                'value' => $stats['appointments'],
+                'icon' => 'calendar-days',
+                'hint' => 'Pending & confirmed',
+            ];
+        }
+    @endphp
     <div class="mx-auto w-full max-w-7xl space-y-7 p-4 md:p-6">
 
         <section class="overflow-hidden rounded-3xl bg-slate-950 p-6 text-white md:p-8">
@@ -68,20 +68,24 @@
         </section>
 
         @role('super_admin')
-        <section class="grid gap-4 md:grid-cols-2">
-          <a href="{{ route('growya.roles.matrix') }}" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 transition hover:shadow-lg dark:border-emerald-900 dark:bg-emerald-950">
-            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Administration</p>
-            <h2 class="mt-2 text-xl font-extrabold text-zinc-900 dark:text-white">Dynamic Roles & Permissions →</h2>
-            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Control who can access global Growya modules.</p>
-          </a>
-          @if(Route::has('admin.business-verifications.index'))
-          <a href="{{ route('admin.business-verifications.index') }}" class="rounded-2xl border border-zinc-200 bg-white p-5 transition hover:shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
-            <p class="text-xs font-bold uppercase tracking-wider text-zinc-500">Verification</p>
-            <h2 class="mt-2 text-xl font-extrabold">Business Approvals →</h2>
-            <p class="mt-1 text-sm text-zinc-500">Review new business applications.</p>
-          </a>
-          @endif
-        </section>
+            <section class="grid gap-4 md:grid-cols-2">
+                <a href="{{ route('growya.roles.matrix') }}"
+                    class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 transition hover:shadow-lg dark:border-emerald-900 dark:bg-emerald-950">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        Administration</p>
+                    <h2 class="mt-2 text-xl font-extrabold text-zinc-900 dark:text-white">Dynamic Roles & Permissions →</h2>
+                    <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Control who can access global Growya modules.
+                    </p>
+                </a>
+                @if (Route::has('admin.business-verifications.index'))
+                    <a href="{{ route('admin.business-verifications.index') }}"
+                        class="rounded-2xl border border-zinc-200 bg-white p-5 transition hover:shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+                        <p class="text-xs font-bold uppercase tracking-wider text-zinc-500">Verification</p>
+                        <h2 class="mt-2 text-xl font-extrabold">Business Approvals →</h2>
+                        <p class="mt-1 text-sm text-zinc-500">Review new business applications.</p>
+                    </a>
+                @endif
+            </section>
         @endrole
 
         @if ($businesses->isEmpty())

@@ -9,9 +9,13 @@
     $wlConsent = false;
 
     if ($wlUserId) {
-        $wlSaved = $type === 'product'
-            ? \App\Models\ProductFavourite::where('user_id', $wlUserId)->where('product_id', $itemId)->exists()
-            : \Illuminate\Support\Facades\DB::table('service_favourites')->where('user_id', $wlUserId)->where('service_id', $itemId)->exists();
+        $wlSaved =
+            $type === 'product'
+                ? \App\Models\ProductFavourite::where('user_id', $wlUserId)->where('product_id', $itemId)->exists()
+                : \Illuminate\Support\Facades\DB::table('service_favourites')
+                    ->where('user_id', $wlUserId)
+                    ->where('service_id', $itemId)
+                    ->exists();
 
         if ($wlSaved) {
             $wlConsent = (bool) \App\Models\WishlistInterest::where('user_id', $wlUserId)
@@ -49,7 +53,8 @@
                     @csrf
                     <input type="hidden" name="contact_consent" value="1">
                     <span class="text-sm text-slate-600">Seller ko contact karne ki permission dena chahte ho?</span>
-                    <button type="submit" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold hover:border-emerald-600 hover:text-emerald-700">
+                    <button type="submit"
+                        class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold hover:border-emerald-600 hover:text-emerald-700">
                         Allow contact
                     </button>
                 </form>
@@ -62,7 +67,8 @@
                     <input type="checkbox" name="contact_consent" value="1"
                         class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600">
                     <span>Is item ke baare mein business mujhse contact kar sakta hai.
-                        <span class="block text-xs text-slate-400">Optional. Tick na karo to seller aapse contact nahi karega.</span>
+                        <span class="block text-xs text-slate-400">Optional. Tick na karo to seller aapse contact nahi
+                            karega.</span>
                     </span>
                 </label>
 

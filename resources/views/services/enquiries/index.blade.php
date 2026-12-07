@@ -28,7 +28,7 @@
 
             <a href="{{ route('businesses.service-follow-ups.index', $business) }}" wire:navigate
                 class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-semibold dark:border-zinc-700">
-               
+
                 Follow-up Management
             </a>
 

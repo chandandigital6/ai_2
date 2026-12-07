@@ -81,9 +81,9 @@
                     <x-growya.stat label="Service enquiries" :value="number_format($stats['enquiries'])" note="Enquiries for this business"
                         icon="chat" tone="blue" :href="route('businesses.service-enquiries.index', $business)" />
                 @endif
-                @if ($stats['appointments'] !== null)<x-growya.stat label="Upcoming appointments"
-                        :value="number_format($stats['appointments'])" note="Pending or confirmed · today onwards" icon="calendar" tone="amber"
-                        :href="route('businesses.appointments.index', $business)" />
+                @if ($stats['appointments'] !== null)
+                    <x-growya.stat label="Upcoming appointments" :value="number_format($stats['appointments'])"
+                        note="Pending or confirmed · today onwards" icon="calendar" tone="amber" :href="route('businesses.appointments.index', $business)" />
                 @endif
             </section>
         @endif

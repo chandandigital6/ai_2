@@ -79,8 +79,14 @@
                 </div>
             @endunless
 
-            <p id="chat-live-status" role="status" aria-live="polite" style="padding:10px 16px;font-size:12px;color:#687c72">{{ $onFirstPage ? 'Connecting to live messages…' : 'Older messages · Open the latest page for live updates.' }}</p>
-            <div id="chat-messages" data-poll-url="{{ route('growya.chat.poll',$thread) }}" data-thread-id="{{ $thread->id }}" data-last-id="{{ (int)($messages->max('id') ?? 0) }}" data-live="{{ $onFirstPage ? '1' : '0' }}" class="min-h-52 max-h-[60vh] space-y-3 overflow-y-auto p-4" aria-live="polite">
+            <p id="chat-live-status" role="status" aria-live="polite"
+                style="padding:10px 16px;font-size:12px;color:#687c72">
+                {{ $onFirstPage ? 'Connecting to live messages…' : 'Older messages · Open the latest page for live updates.' }}
+            </p>
+            <div id="chat-messages" data-poll-url="{{ route('growya.chat.poll', $thread) }}"
+                data-thread-id="{{ $thread->id }}" data-last-id="{{ (int) ($messages->max('id') ?? 0) }}"
+                data-live="{{ $onFirstPage ? '1' : '0' }}" class="min-h-52 max-h-[60vh] space-y-3 overflow-y-auto p-4"
+                aria-live="polite">
                 @forelse ($messages->reverse() as $message)
                     @php $mine = (int) $message->sender_id === (int) auth()->id(); @endphp
                     <div class="flex {{ $mine ? 'justify-end' : 'justify-start' }}">
@@ -99,7 +105,8 @@
                         </div>
                     </div>
                 @empty
-                    <p data-empty-chat class="py-12 text-center text-sm text-zinc-500">Abhi koi message nahi. Pehla message bhejo.</p>
+                    <p data-empty-chat class="py-12 text-center text-sm text-zinc-500">Abhi koi message nahi. Pehla
+                        message bhejo.</p>
                 @endforelse
             </div>
 

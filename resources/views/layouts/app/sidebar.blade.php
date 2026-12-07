@@ -165,7 +165,14 @@
         {{-- Business Management --}}
         @if ($hasBusinessAccess)
             <p class="g-sidebar-label">Business management</p>
-            <nav class="my-3">@foreach(['categories','attributes'] as $kind) @if($access->can($sidebarUser,$sidebarBusiness,$kind.'.view'))<a class="g-nav-item" href="{{ route('businesses.catalog.index',[$sidebarBusiness,$kind]) }}">{{ ucfirst($kind) }}</a>@endif @endforeach</nav>
+            <nav class="my-3">
+                @foreach (['categories', 'attributes'] as $kind)
+                    @if ($access->can($sidebarUser, $sidebarBusiness, $kind . '.view'))
+                        <a class="g-nav-item"
+                            href="{{ route('businesses.catalog.index', [$sidebarBusiness, $kind]) }}">{{ ucfirst($kind) }}</a>
+                    @endif
+                @endforeach
+            </nav>
             @if ($sidebarBusiness->verification_status === 'approved')
                 <nav>
                     @foreach ($businessMenu as [$label, $routeName, $icon, $permission])
@@ -249,9 +256,13 @@
                         </a>
                     @endif
 
-                @foreach(['ai'=>['AI studio','ai.view'],'social'=>['Social publishing','social.view'],'analytics'=>['Daily analytics','analytics.view'],'commerce'=>['Shipping & tax','commerce.view'],'accounting'=>['Accounting & cash flow','accounting.view'],'delivery'=>['Delivery confirmation','delivery.view'],'payments'=>['Gateway payments','payments.view']] as $key=>[$label,$permission])
-                    @if($access->can($sidebarUser,$sidebarBusiness,$permission))<a class="g-nav-item" href="{{ route('extensions.workspace',[$sidebarBusiness,$key]) }}"><x-growya.icon name="sparkles" />{{ $label }}</a>@endif
-                @endforeach
+                    @foreach (['ai' => ['AI studio', 'ai.view'], 'social' => ['Social publishing', 'social.view'], 'analytics' => ['Daily analytics', 'analytics.view'], 'commerce' => ['Shipping & tax', 'commerce.view'], 'accounting' => ['Accounting & cash flow', 'accounting.view'], 'delivery' => ['Delivery confirmation', 'delivery.view'], 'payments' => ['Gateway payments', 'payments.view']] as $key => [$label, $permission])
+                        @if ($access->can($sidebarUser, $sidebarBusiness, $permission))
+                            <a class="g-nav-item"
+                                href="{{ route('extensions.workspace', [$sidebarBusiness, $key]) }}"><x-growya.icon
+                                    name="sparkles" />{{ $label }}</a>
+                        @endif
+                    @endforeach
                 </nav>
             @else
                 <p class="g-sidebar-note" style="padding: 0 1rem; font-size: .8rem; opacity: .7;">
@@ -262,7 +273,10 @@
 
         {{-- Administration / Customer Marketplace --}}
         @if ($isSuperAdmin)
-            <p class="g-sidebar-label">Administration</p><a class="g-nav-item" href="{{ route('extensions.ai.admin') }}"><x-growya.icon name="sparkles" />AI plans & approvals</a><a class="g-nav-item" href="{{ route('extensions.admin') }}"><x-growya.icon name="settings" />Content & system tools</a>
+            <p class="g-sidebar-label">Administration</p><a class="g-nav-item"
+                href="{{ route('extensions.ai.admin') }}"><x-growya.icon name="sparkles" />AI plans & approvals</a><a
+                class="g-nav-item" href="{{ route('extensions.admin') }}"><x-growya.icon name="settings" />Content &
+                system tools</a>
             <nav>
                 @foreach ($adminMenu as [$label, $routeName, $active, $icon])
                     @if (Route::has($routeName))
@@ -433,7 +447,7 @@
         </flux:toast.group>
     @endpersist
     @fluxScripts
-<x-growya-web-push />
+    <x-growya-web-push />
 </body>
 
 </html>

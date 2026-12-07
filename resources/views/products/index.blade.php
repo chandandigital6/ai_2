@@ -10,12 +10,10 @@
                 </p>
             </div>
 
-            <a
-    href="{{ route('businesses.products.bulk.index', $business) }}"
-    class="inline-flex items-center rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium dark:border-zinc-700"
->
-    Bulk Import / Export
-</a>
+            <a href="{{ route('businesses.products.bulk.index', $business) }}"
+                class="inline-flex items-center rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium dark:border-zinc-700">
+                Bulk Import / Export
+            </a>
 
             @if (app(\App\Services\BusinessAccessService::class)->can(auth()->user(), $business, 'products.create'))
                 <a href="{{ route('businesses.products.create', $business) }}"

@@ -22,7 +22,8 @@
                             value="{{ $editing?->name }}" maxlength="120" required></label>
                     <label class="ex-field">Selling price (₹ INR)<input name="price_rupees" type="number"
                             step="0.01" min="0" max="1000000"
-                            value="{{ number_format(($editing?->price_paise ?? 0) / 100, 2, '.', '') }}" required><small>No
+                            value="{{ number_format(($editing?->price_paise ?? 0) / 100, 2, '.', '') }}"
+                            required><small>No
                             automatic GST or payment collection.</small></label>
                     @foreach (['credits' => ['Package credits', 300, 1, 1000000], 'valid_days' => ['Validity in days from approval', 30, 1, 3650], 'text_credits' => ['Credits per caption', 1, 1, 1000000], 'image_credits' => ['Credits per image', 10, 1, 1000000], 'max_prompts' => ['Maximum saved prompts', 3, 0, 200], 'max_references' => ['Reference image allowance (plus one logo)', 2, 0, 10]] as $field => [$label, $default, $min, $max])
                         <label class="ex-field">{{ $label }}<input type="number" name="{{ $field }}"
@@ -73,7 +74,8 @@
                         @forelse($plans as $plan)
                             <tr>
                                 <td>{{ $plan->name }}</td>
-                                <td>₹{{ number_format($plan->price_paise / 100, 2) }}<br>{{ $plan->credits }} credits ·
+                                <td>₹{{ number_format($plan->price_paise / 100, 2) }}<br>{{ $plan->credits }} credits
+                                    ·
                                     {{ $plan->valid_days }} days</td>
                                 <td>{{ $plan->text_model ?: 'No text' }} · {{ $plan->text_credits }}
                                     credits<br>{{ $plan->image_model ?: 'No image' }} · {{ $plan->image_credits }}

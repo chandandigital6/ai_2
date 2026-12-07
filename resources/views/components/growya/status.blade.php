@@ -7,4 +7,5 @@
         default => 'blue',
     };
 @endphp
-<span class="g-badge g-tone-{{ $tone }}"><span class="g-dot"></span>{{ ucfirst(str_replace('_', ' ', (string) $value)) }}</span>
+<span class="g-badge g-tone-{{ $tone }}"><span
+        class="g-dot"></span>{{ ucfirst(str_replace('_', ' ', (string) $value)) }}</span>

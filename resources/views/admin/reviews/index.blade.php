@@ -2,10 +2,26 @@
 
     @php
         $tabs = [
-            'pending' => ['label' => 'Pending', 'active' => 'border-amber-500 bg-amber-500 text-white', 'dot' => 'bg-amber-500'],
-            'approved' => ['label' => 'Approved', 'active' => 'border-green-600 bg-green-600 text-white', 'dot' => 'bg-green-600'],
-            'rejected' => ['label' => 'Rejected', 'active' => 'border-red-600 bg-red-600 text-white', 'dot' => 'bg-red-600'],
-            'all' => ['label' => 'All', 'active' => 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900', 'dot' => 'bg-zinc-500'],
+            'pending' => [
+                'label' => 'Pending',
+                'active' => 'border-amber-500 bg-amber-500 text-white',
+                'dot' => 'bg-amber-500',
+            ],
+            'approved' => [
+                'label' => 'Approved',
+                'active' => 'border-green-600 bg-green-600 text-white',
+                'dot' => 'bg-green-600',
+            ],
+            'rejected' => [
+                'label' => 'Rejected',
+                'active' => 'border-red-600 bg-red-600 text-white',
+                'dot' => 'bg-red-600',
+            ],
+            'all' => [
+                'label' => 'All',
+                'active' => 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900',
+                'dot' => 'bg-zinc-500',
+            ],
         ];
 
         $badge = fn(string $s) => match ($s) {
@@ -110,7 +126,8 @@
                         @endif
                     </p>
 
-                    <p class="whitespace-pre-line rounded-xl bg-zinc-50 p-4 text-sm leading-6 dark:bg-zinc-800">{{ $review->review }}</p>
+                    <p class="whitespace-pre-line rounded-xl bg-zinc-50 p-4 text-sm leading-6 dark:bg-zinc-800">
+                        {{ $review->review }}</p>
 
                     {{-- Moderation actions --}}
                     <div class="flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-4 dark:border-zinc-800">

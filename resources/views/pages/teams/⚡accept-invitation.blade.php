@@ -28,10 +28,7 @@ new #[Title('Teams')] class extends Component {
         DB::transaction(function () use ($user) {
             $team = $this->invitation->team;
 
-            $membership = $team->memberships()->firstOrCreate(
-                ['user_id' => $user->id],
-                ['role' => $this->invitation->role]
-            );
+            $membership = $team->memberships()->firstOrCreate(['user_id' => $user->id], ['role' => $this->invitation->role]);
 
             $this->invitation->update(['accepted_at' => now()]);
 

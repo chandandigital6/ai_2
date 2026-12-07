@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,follow">
     <title>Search Businesses, Products & Services | Growya</title>
-  
-@include('public.partials.assets')
+
+    @include('public.partials.assets')
 </head>
 
 <body class="g-public">
@@ -33,7 +33,8 @@
         {{-- Hero + search --}}
         <section class="rounded-3xl bg-[#193e2e] p-7 text-white sm:p-10">
             <p class="text-xs font-bold uppercase tracking-widest text-emerald-100">Growya Marketplace</p>
-            <h1 class="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Search local businesses, products & services</h1>
+            <h1 class="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Search local businesses, products &
+                services</h1>
             <p class="mt-3 max-w-2xl text-sm text-emerald-50">
                 Discover verified businesses and their collections. Sponsored matches appear first.
             </p>
@@ -131,19 +132,26 @@
             </h2>
 
             @if ($q !== '')
-                <p class="text-sm text-slate-500">Showing results for <b class="text-slate-800">"{{ $q }}"</b></p>
+                <p class="text-sm text-slate-500">Showing results for <b
+                        class="text-slate-800">"{{ $q }}"</b></p>
             @endif
         </div>
 
         {{-- Results --}}
         <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @forelse($results as $item)
-                @if($type === 'businesses')
-                    @include('public.partials.business-card',['business'=>$item])
+                @if ($type === 'businesses')
+                    @include('public.partials.business-card', ['business' => $item])
                 @elseif($type === 'products')
-                    @include('public.businesses.partials.product-card',['product'=>$item,'business'=>$item->business])
+                    @include('public.businesses.partials.product-card', [
+                        'product' => $item,
+                        'business' => $item->business,
+                    ])
                 @else
-                    @include('public.businesses.partials.service-card',['service'=>$item,'business'=>$item->business])
+                    @include('public.businesses.partials.service-card', [
+                        'service' => $item,
+                        'business' => $item->business,
+                    ])
                 @endif
             @empty
                 <div
@@ -288,7 +296,8 @@
                         if (currentId !== requestId || input.value.trim() !== value) return;
 
                         if (!response.ok) {
-                            showMessage('Search is unavailable right now', 'Please try again in a moment.');
+                            showMessage('Search is unavailable right now',
+                                'Please try again in a moment.');
                             return;
                         }
 

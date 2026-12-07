@@ -22,7 +22,6 @@
     @endphp
 
     <div class="mx-auto max-w-5xl space-y-6 px-4 py-10">
-
         {{-- Header --}}
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -153,11 +152,14 @@
             </div>
         @endauth
 
-        @if(auth()->check() && $myReview)
-        <form action="{{ route('extensions.review-photos.store', $myReview) }}" method="POST" enctype="multipart/form-data" class="g-panel p-5 space-y-3">@csrf
-            <h2 class="font-bold">Your review photos</h2><p>Up to 5 photos, JPG/PNG/WEBP, 3 MB each. New photos go through moderation.</p>
-            <input name="images[]" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button class="g-btn g-btn-primary">Upload photos</button>
-        </form>
+        @if (auth()->check() && $myReview)
+            <form action="{{ route('extensions.review-photos.store', $myReview) }}" method="POST"
+                enctype="multipart/form-data" class="g-panel p-5 space-y-3">@csrf
+                <h2 class="font-bold">Your review photos</h2>
+                <p>Up to 5 photos, JPG/PNG/WEBP, 3 MB each. New photos go through moderation.</p>
+                <input name="images[]" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button
+                    class="g-btn g-btn-primary">Upload photos</button>
+            </form>
         @endif
         {{-- Reviews list --}}
         <section class="space-y-4">
@@ -186,7 +188,13 @@
 
                             <p class="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{{ $review->review }}</p>
 
-                            <div class="flex flex-wrap gap-3 mt-3">@foreach($review->photos as $photo)<a href="{{ $photo['url'] }}" target="_blank" rel="noopener"><img src="{{ $photo['url'] }}" alt="Customer review photo" loading="lazy" class="h-24 w-24 rounded-xl object-cover"></a>@endforeach</div>
+                            <div class="flex flex-wrap gap-3 mt-3">
+                                @foreach ($review->photos as $photo)
+                                    <a href="{{ $photo['url'] }}" target="_blank" rel="noopener"><img
+                                            src="{{ $photo['url'] }}" alt="Customer review photo" loading="lazy"
+                                            class="h-24 w-24 rounded-xl object-cover"></a>
+                                @endforeach
+                            </div>
                             @if ($review->business_reply)
                                 <div class="mt-4 rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-4">
                                     <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">

@@ -106,8 +106,8 @@
                 @if ($photos->count() > 1)
                     <div class="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
                         @foreach ($photos as $photo)
-                            <button type="button" data-photo-url="{{ $photo['url'] }}" data-photo-alt="{{ $photo['alt'] }}"
-                                aria-label="Show image {{ $loop->iteration }}"
+                            <button type="button" data-photo-url="{{ $photo['url'] }}"
+                                data-photo-alt="{{ $photo['alt'] }}" aria-label="Show image {{ $loop->iteration }}"
                                 class="service-thumb overflow-hidden rounded-xl border-2 {{ $loop->first ? 'border-emerald-600' : 'border-slate-200' }} bg-white">
                                 <img src="{{ $photo['url'] }}" alt="{{ $photo['alt'] }}" loading="lazy"
                                     class="aspect-square w-full object-cover">
@@ -198,26 +198,26 @@
                 @endif
 
 
-{{-- Chat --}}
-@auth
-    @if ((int) auth()->id() !== (int) $business->owner_id)
-        <form method="POST" action="{{ route('growya.chat.start', $business) }}">
-            @csrf
-            <input type="hidden" name="context_type" value="service">
-            <input type="hidden" name="context_id" value="{{ $service->id }}">
+                {{-- Chat --}}
+                @auth
+                    @if ((int) auth()->id() !== (int) $business->owner_id)
+                        <form method="POST" action="{{ route('growya.chat.start', $business) }}">
+                            @csrf
+                            <input type="hidden" name="context_type" value="service">
+                            <input type="hidden" name="context_id" value="{{ $service->id }}">
 
-            <button type="submit"
-                class="w-full rounded-xl border border-emerald-700 px-5 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-50">
-                💬 Chat With Seller
-            </button>
-        </form>
-    @endif
-@else
-    <a href="{{ route('login') }}"
-        class="block rounded-xl border border-slate-300 px-5 py-3 text-center font-semibold text-slate-700 transition hover:border-emerald-600 hover:text-emerald-700">
-        Login to Chat With Seller
-    </a>
-@endauth
+                            <button type="submit"
+                                class="w-full rounded-xl border border-emerald-700 px-5 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-50">
+                                💬 Chat With Seller
+                            </button>
+                        </form>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}"
+                        class="block rounded-xl border border-slate-300 px-5 py-3 text-center font-semibold text-slate-700 transition hover:border-emerald-600 hover:text-emerald-700">
+                        Login to Chat With Seller
+                    </a>
+                @endauth
 
 
                 <div class="border-t border-slate-200 pt-5">

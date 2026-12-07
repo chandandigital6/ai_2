@@ -5,7 +5,8 @@
                 <img src="{{ asset('assets/logo.jpeg') }}" class="h-10 w-10 rounded-xl object-cover" alt="grova_ai">
                 <b>grova_ai</b>
             </div>
-            <p class="mt-3 text-sm leading-6 text-white/40"> grova_ai is a platform for discovering and downloading the latest Android games. </p>
+            <p class="mt-3 text-sm leading-6 text-white/40"> grova_ai is a platform for discovering and downloading the
+                latest Android games. </p>
         </div>
 
         <div>
@@ -20,7 +21,7 @@
         <div>
             <h3 class="font-black">Customer Support</h3>
             <a href="https://t.me/spincrashapksupport" target="_blank" rel="noopener"
-               class="mt-3 flex items-center gap-3 rounded-2xl border border-sky-400/15 bg-sky-400/[.07] p-3 transition hover:bg-sky-400/10">
+                class="mt-3 flex items-center gap-3 rounded-2xl border border-sky-400/15 bg-sky-400/[.07] p-3 transition hover:bg-sky-400/10">
                 <span class="grid h-10 w-10 place-items-center rounded-xl bg-sky-400/15 text-xl">✈</span>
                 <span>
                     <b class="block text-sm text-sky-300">Telegram Support</b>
@@ -32,7 +33,7 @@
         <div>
             <h3 class="font-black">Daily Updates</h3>
             <a href="https://t.me/spincrashapk" target="_blank" rel="noopener"
-               class="mt-3 flex items-center gap-3 rounded-2xl border border-brand-400/15 bg-brand-400/[.07] p-3 transition hover:bg-brand-400/10">
+                class="mt-3 flex items-center gap-3 rounded-2xl border border-brand-400/15 bg-brand-400/[.07] p-3 transition hover:bg-brand-400/10">
                 <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-400/15 text-xl">📢</span>
                 <span>
                     <b class="block text-sm text-brand-300">Telegram Channel</b>

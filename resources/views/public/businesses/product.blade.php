@@ -5,7 +5,9 @@
     \Illuminate\Support\Str::limit(strip_tags($product->description ?: $product->name), 155))
 
 @section('content')
-    @if($product->is_sponsored)<div class="g-container pt-5"><span class="g-badge g-tone-amber">Sponsored product</span></div>@endif
+    @if ($product->is_sponsored)
+        <div class="g-container pt-5"><span class="g-badge g-tone-amber">Sponsored product</span></div>
+    @endif
     @php
         $assetUrl = function (?string $path) {
             if (!$path) {
@@ -156,8 +158,8 @@
                 @if ($photos->count() > 1)
                     <div class="mt-4 grid grid-cols-5 gap-3">
                         @foreach ($photos as $photo)
-                            <button type="button" data-photo-url="{{ $photo['url'] }}" data-photo-alt="{{ $photo['alt'] }}"
-                                aria-label="Show image {{ $loop->iteration }}"
+                            <button type="button" data-photo-url="{{ $photo['url'] }}"
+                                data-photo-alt="{{ $photo['alt'] }}" aria-label="Show image {{ $loop->iteration }}"
                                 class="product-thumb overflow-hidden rounded-xl border-2 {{ $loop->first ? 'border-emerald-600' : 'border-slate-200' }} bg-white">
                                 <img src="{{ $photo['url'] }}" alt="{{ $photo['alt'] }}" loading="lazy"
                                     class="aspect-square w-full object-contain">
@@ -279,7 +281,9 @@
                                     @php
                                         $values = method_exists($variant, 'attributeValues')
                                             ? $variant->attributeValues
-                                                ->map(fn($v) => ($v->attribute?->name ?: 'Attribute') . ': ' . $v->value)
+                                                ->map(
+                                                    fn($v) => ($v->attribute?->name ?: 'Attribute') . ': ' . $v->value,
+                                                )
                                                 ->implode(' · ')
                                             : '';
 
@@ -289,9 +293,9 @@
 
                                     <option value="{{ $variant->id }}" data-price="{{ $variantPrice }}"
                                         data-original="{{ (float) $variant->price }}"
-                                        data-stock="{{ (int) $variant->stock_quantity }}"
-                                        data-sku="{{ $variant->sku }}" data-image="{{ $assetUrl($variant->image) }}"
-                                        data-name="{{ $variant->name }}" @disabled($variantOut)>
+                                        data-stock="{{ (int) $variant->stock_quantity }}" data-sku="{{ $variant->sku }}"
+                                        data-image="{{ $assetUrl($variant->image) }}" data-name="{{ $variant->name }}"
+                                        @disabled($variantOut)>
                                         {{ $variant->name }}{{ $values ? ' — ' . $values : '' }} —
                                         ₹{{ number_format($variantPrice, 2) }}{{ $variantOut ? ' (Out of Stock)' : '' }}
                                     </option>
@@ -384,20 +388,20 @@
                 </div>
 
                 @auth
-    <form method="POST" action="{{ route('growya.chat.start', $business) }}">
-        @csrf
-        <input type="hidden" name="context_type" value="product">
-        <input type="hidden" name="context_id" value="{{ $product->id }}">
+                    <form method="POST" action="{{ route('growya.chat.start', $business) }}">
+                        @csrf
+                        <input type="hidden" name="context_type" value="product">
+                        <input type="hidden" name="context_id" value="{{ $product->id }}">
 
-        <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-3 text-white">
-            Chat With Seller
-        </button>
-    </form>
-@else
-    <a href="{{ route('login') }}">
-        Login to Chat With Seller
-    </a>
-@endauth
+                        <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-3 text-white">
+                            Chat With Seller
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">
+                        Login to Chat With Seller
+                    </a>
+                @endauth
 
                 <div class="border-t border-slate-200 pt-5">
                     <h2 class="font-semibold text-slate-900">Sold by {{ $business->name }}</h2>
@@ -517,7 +521,8 @@
                 setCartState(available);
 
                 if (wa) {
-                    const msg = wa.dataset.waMsg + (picked ? '\nVariant: ' + (option.dataset.name || '') : '');
+                    const msg = wa.dataset.waMsg + (picked ? '\nVariant: ' + (option.dataset.name || '') :
+                        '');
                     wa.href = wa.dataset.waBase + '?text=' + encodeURIComponent(msg);
                 }
             });

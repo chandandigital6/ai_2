@@ -17,7 +17,8 @@
 
     $fallbackBadge = 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300';
     $paymentLabel = ['cod' => 'COD', 'upi_manual' => 'Manual UPI'];
-    $btn = 'inline-flex items-center rounded-xl border border-zinc-300 px-4 py-2 text-sm font-semibold hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-700';
+    $btn =
+        'inline-flex items-center rounded-xl border border-zinc-300 px-4 py-2 text-sm font-semibold hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-700';
 @endphp
 
 <x-layouts::app title="Business Orders">
@@ -29,14 +30,18 @@
             </div>
 
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('businesses.payments.index', $business) }}" wire:navigate class="{{ $btn }}">Verify UPI Payments</a>
-                <a href="{{ route('businesses.returns.index', $business) }}" wire:navigate class="{{ $btn }}">Returns &amp; Refunds</a>
-                <a href="{{ route('businesses.delivery.index', $business) }}" wire:navigate class="{{ $btn }}">Delivery Management</a>
+                <a href="{{ route('businesses.payments.index', $business) }}" wire:navigate
+                    class="{{ $btn }}">Verify UPI Payments</a>
+                <a href="{{ route('businesses.returns.index', $business) }}" wire:navigate
+                    class="{{ $btn }}">Returns &amp; Refunds</a>
+                <a href="{{ route('businesses.delivery.index', $business) }}" wire:navigate
+                    class="{{ $btn }}">Delivery Management</a>
             </div>
         </div>
 
         @if (session('success'))
-            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" role="status">
+            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                role="status">
                 {{ session('success') }}
             </div>
         @endif
@@ -61,7 +66,8 @@
                 @endforeach
             </select>
 
-            <button type="submit" class="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800">Filter</button>
+            <button type="submit"
+                class="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800">Filter</button>
 
             @if (request()->filled('search') || request()->filled('status'))
                 <a href="{{ route('businesses.orders.index', $business) }}" class="text-sm underline">Reset</a>
@@ -88,10 +94,12 @@
                         <div class="space-y-2 text-right">
                             <p class="text-lg font-bold">₹{{ number_format((float) $order->total_amount, 2) }}</p>
                             <div class="flex flex-wrap justify-end gap-2 text-xs font-semibold">
-                                <span class="rounded-full px-2.5 py-1 {{ $statusBadge[$order->status] ?? $fallbackBadge }}">
+                                <span
+                                    class="rounded-full px-2.5 py-1 {{ $statusBadge[$order->status] ?? $fallbackBadge }}">
                                     {{ ucfirst($order->status) }}
                                 </span>
-                                <span class="rounded-full px-2.5 py-1 {{ $paymentBadge[$order->payment_status] ?? $fallbackBadge }}">
+                                <span
+                                    class="rounded-full px-2.5 py-1 {{ $paymentBadge[$order->payment_status] ?? $fallbackBadge }}">
                                     Payment: {{ ucfirst($order->payment_status) }}
                                 </span>
                             </div>

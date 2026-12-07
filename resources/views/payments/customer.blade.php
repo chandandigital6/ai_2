@@ -10,12 +10,14 @@
     $paymentLabel = ['cod' => 'Cash on Delivery', 'upi_manual' => 'Manual UPI'];
 
     $hasPending = $submissions->contains('status', 'pending');
-    $canSubmit = $order->payment_method === 'upi_manual'
-        && $order->payment_status === 'pending'
-        && !in_array($order->status, ['cancelled', 'delivered'], true)
-        && !$hasPending;
+    $canSubmit =
+        $order->payment_method === 'upi_manual' &&
+        $order->payment_status === 'pending' &&
+        !in_array($order->status, ['cancelled', 'delivered'], true) &&
+        !$hasPending;
 
-    $inputClass = 'mt-2 block w-full rounded-xl border border-zinc-300 bg-white p-3 text-zinc-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700';
+    $inputClass =
+        'mt-2 block w-full rounded-xl border border-zinc-300 bg-white p-3 text-zinc-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700';
 @endphp
 
 <x-layouts::app title="UPI Payment Verification">
@@ -29,7 +31,8 @@
         </div>
 
         @if (session('success'))
-            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" role="status">
+            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                role="status">
                 {{ session('success') }}
             </div>
         @endif
@@ -58,18 +61,22 @@
             </div>
 
             <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
-                Seller ke verified UPI details par <strong>exact amount</strong> transfer karne ke baad hi proof submit karo.
+                Seller ke verified UPI details par <strong>exact amount</strong> transfer karne ke baad hi proof submit
+                karo.
                 Proof submit karna payment confirm hona nahi hai. Seller verify karega.
             </p>
         </section>
 
         {{-- State messages --}}
         @if ($hasPending)
-            <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
-                Aapka payment proof seller ke verification ke liye pending hai. Verify hone tak naya proof submit nahi ho sakta.
+            <div
+                class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                Aapka payment proof seller ke verification ke liye pending hai. Verify hone tak naya proof submit nahi
+                ho sakta.
             </div>
         @elseif ($order->payment_status === 'paid')
-            <div class="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            <div
+                class="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
                 Payment verify ho chuka hai. Dhanyavaad!
             </div>
         @endif
@@ -82,19 +89,25 @@
                 <h2 class="text-lg font-semibold">Submit UPI proof</h2>
 
                 <div>
-                    <label for="utr" class="block text-sm font-medium">UPI Transaction / UTR ID <span class="text-red-600">*</span></label>
-                    <input id="utr" name="utr" value="{{ old('utr') }}" required maxlength="100" autocomplete="off"
-                        class="{{ $inputClass }}" placeholder="Enter transaction reference">
-                    @error('utr') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    <label for="utr" class="block text-sm font-medium">UPI Transaction / UTR ID <span
+                            class="text-red-600">*</span></label>
+                    <input id="utr" name="utr" value="{{ old('utr') }}" required maxlength="100"
+                        autocomplete="off" class="{{ $inputClass }}" placeholder="Enter transaction reference">
+                    @error('utr')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
                     <label for="proof" class="block text-sm font-medium">
                         Payment screenshot / PDF <span class="font-normal text-zinc-500">(optional, max 5 MB)</span>
                     </label>
-                    <input id="proof" type="file" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf"
+                    <input id="proof" type="file" name="proof"
+                        accept="image/jpeg,image/png,image/webp,application/pdf"
                         class="{{ $inputClass }} file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:font-semibold file:text-emerald-700">
-                    @error('proof') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    @error('proof')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <button type="submit"
@@ -116,7 +129,8 @@
                                 <p class="font-mono font-semibold">{{ $item->utr }}</p>
                                 <p class="text-xs text-zinc-400">{{ $item->created_at?->format('d M Y, h:i A') }}</p>
                             </div>
-                            <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $badge[$item->status] ?? $fallbackBadge }}">
+                            <span
+                                class="rounded-full px-3 py-1 text-xs font-semibold {{ $badge[$item->status] ?? $fallbackBadge }}">
                                 {{ ucfirst($item->status) }}
                             </span>
                         </div>
@@ -129,7 +143,8 @@
 
                         @if ($item->proof_path)
                             <a class="inline-flex rounded-lg border px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:border-emerald-600 dark:border-zinc-700 dark:text-emerald-400"
-                                href="{{ route('growya.payments.customer-proof', [$order, $item]) }}">⬇ Download your proof</a>
+                                href="{{ route('growya.payments.customer-proof', [$order, $item]) }}">⬇ Download your
+                                proof</a>
                         @endif
                     </div>
                 @empty

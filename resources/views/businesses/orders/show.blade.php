@@ -65,7 +65,8 @@
         </div>
 
         @if (session('success'))
-            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" role="status">
+            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                role="status">
                 {{ session('success') }}
             </div>
         @endif
@@ -86,8 +87,10 @@
                 @foreach ($steps as $i => $step)
                     @php $done = $currentStep !== false && $i <= $currentStep; @endphp
                     <li>
-                        <div class="h-2 rounded-full {{ $done ? 'bg-emerald-600' : 'bg-zinc-200 dark:bg-zinc-700' }}"></div>
-                        <span class="mt-2 block {{ $done ? 'text-emerald-700 dark:text-emerald-400' : 'text-zinc-400' }}">
+                        <div class="h-2 rounded-full {{ $done ? 'bg-emerald-600' : 'bg-zinc-200 dark:bg-zinc-700' }}">
+                        </div>
+                        <span
+                            class="mt-2 block {{ $done ? 'text-emerald-700 dark:text-emerald-400' : 'text-zinc-400' }}">
                             {{ ucfirst($step) }}
                         </span>
                     </li>
@@ -98,7 +101,8 @@
         <div class="grid gap-6 lg:grid-cols-3">
             <div class="space-y-6 lg:col-span-2">
                 {{-- Items --}}
-                <section class="overflow-hidden rounded-2xl border bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                <section
+                    class="overflow-hidden rounded-2xl border bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <h2 class="border-b p-4 font-bold dark:border-zinc-700">Items ({{ $order->items->count() }})</h2>
 
                     <div class="divide-y dark:divide-zinc-700">
@@ -151,12 +155,14 @@
 
                 {{-- Actions --}}
                 @if ($showActions)
-                    <section class="space-y-3 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                    <section
+                        class="space-y-3 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                         <h2 class="font-bold">Update Order</h2>
 
                         <div class="flex flex-wrap gap-3">
                             @if ($next)
-                                <form method="POST" action="{{ route('businesses.orders.status', [$business, $order]) }}">
+                                <form method="POST"
+                                    action="{{ route('businesses.orders.status', [$business, $order]) }}">
                                     @csrf @method('PATCH')
                                     <input type="hidden" name="status" value="{{ $next }}">
                                     <button type="submit"
@@ -167,7 +173,8 @@
                             @endif
 
                             @if ($canCancel)
-                                <form method="POST" action="{{ route('businesses.orders.status', [$business, $order]) }}"
+                                <form method="POST"
+                                    action="{{ route('businesses.orders.status', [$business, $order]) }}"
                                     onsubmit="return confirm('Cancel order and restore stock?')">
                                     @csrf @method('PATCH')
                                     <input type="hidden" name="status" value="cancelled">
@@ -190,7 +197,8 @@
 
             {{-- Side --}}
             <aside class="space-y-6">
-                <section class="space-y-2 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                <section
+                    class="space-y-2 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <h2 class="font-bold">Customer</h2>
                     <p>{{ $order->customer_name }}</p>
                     <p class="text-sm">
@@ -199,7 +207,8 @@
                     </p>
                 </section>
 
-                <section class="space-y-2 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                <section
+                    class="space-y-2 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <h2 class="font-bold">Delivery Address</h2>
                     <p class="text-sm leading-6 text-zinc-600 dark:text-zinc-300">
                         {{ $addressLine ?: 'Address not available' }}
@@ -209,14 +218,17 @@
                     </p>
                 </section>
 
-                <section class="space-y-2 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                <section
+                    class="space-y-2 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <h2 class="font-bold">Payment</h2>
-                    <p class="text-sm">{{ $paymentLabel[$order->payment_method] ?? strtoupper($order->payment_method) }}</p>
+                    <p class="text-sm">
+                        {{ $paymentLabel[$order->payment_method] ?? strtoupper($order->payment_method) }}</p>
 
                     @if ($order->notes)
                         <div class="border-t pt-3 dark:border-zinc-700">
                             <p class="text-xs font-semibold uppercase tracking-wide text-zinc-400">Customer note</p>
-                            <p class="mt-1 whitespace-pre-line text-sm text-zinc-600 dark:text-zinc-300">{{ $order->notes }}</p>
+                            <p class="mt-1 whitespace-pre-line text-sm text-zinc-600 dark:text-zinc-300">
+                                {{ $order->notes }}</p>
                         </div>
                     @endif
                 </section>

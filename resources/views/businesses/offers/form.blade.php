@@ -35,7 +35,8 @@
                     </select></div>
                 <div><label class="mb-1 block font-medium">Discount Value (if discount)</label><input
                         class="w-full rounded-lg border p-3 dark:bg-zinc-800" type="number" step="0.01"
-                        min="0" name="discount_value" value="{{ old('discount_value', $offer->discount_value) }}">
+                        min="0" name="discount_value"
+                        value="{{ old('discount_value', $offer->discount_value) }}">
                 </div>
                 <div><label class="mb-1 block font-medium">Start Date (optional)</label><input
                         class="w-full rounded-lg border p-3 dark:bg-zinc-800" type="date" name="starts_at"
@@ -46,8 +47,7 @@
             </div>
             <div><label class="mb-1 block font-medium">Banner (JPG/PNG/WebP up to 5 MB)</label>
                 @if ($offer->banner)
-                    <img class="mb-2 max-h-36 rounded-lg object-contain"
-                        src="{{ asset('storage/' . $offer->banner) }}"
+                    <img class="mb-2 max-h-36 rounded-lg object-contain" src="{{ asset('storage/' . $offer->banner) }}"
                         alt="Offer banner">
                 @endif
                 <input type="file" name="banner_file" accept="image/jpeg,image/png,image/webp"

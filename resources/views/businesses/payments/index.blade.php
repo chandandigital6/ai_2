@@ -23,7 +23,8 @@
         </div>
 
         @if (session('success'))
-            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" role="status">
+            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                role="status">
                 {{ session('success') }}
             </div>
         @endif
@@ -43,7 +44,8 @@
                     <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800">Filter</button>
+            <button type="submit"
+                class="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800">Filter</button>
             @if (request()->filled('status'))
                 <a href="{{ route('businesses.payments.index', $business) }}" class="text-sm underline">Reset</a>
             @endif
@@ -51,7 +53,8 @@
 
         <div class="space-y-4">
             @forelse ($submissions as $item)
-                <article class="space-y-4 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                <article
+                    class="space-y-4 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div class="min-w-0 space-y-1">
                             @if ($item->order)
@@ -62,13 +65,17 @@
                                 <p class="font-bold text-zinc-500">Order removed</p>
                             @endif
 
-                            <p class="text-sm text-zinc-500">UTR: <span class="select-all font-mono text-zinc-800 dark:text-zinc-200">{{ $item->utr }}</span></p>
-                            <p class="text-xs text-zinc-400">Submitted {{ $item->created_at?->format('d M Y, h:i A') }}</p>
+                            <p class="text-sm text-zinc-500">UTR: <span
+                                    class="select-all font-mono text-zinc-800 dark:text-zinc-200">{{ $item->utr }}</span>
+                            </p>
+                            <p class="text-xs text-zinc-400">Submitted {{ $item->created_at?->format('d M Y, h:i A') }}
+                            </p>
                         </div>
 
                         <div class="space-y-2 text-right">
                             <p class="text-xl font-bold">₹{{ number_format((float) $item->amount, 2) }}</p>
-                            <span class="inline-block rounded-full px-3 py-1 text-xs font-semibold {{ $badge[$item->status] ?? 'bg-zinc-100 text-zinc-600' }}">
+                            <span
+                                class="inline-block rounded-full px-3 py-1 text-xs font-semibold {{ $badge[$item->status] ?? 'bg-zinc-100 text-zinc-600' }}">
                                 {{ ucfirst($item->status) }}
                             </span>
                         </div>

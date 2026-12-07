@@ -8,7 +8,8 @@
         'dismissed' => 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300',
     ];
 
-    $input = 'w-full rounded-lg border p-2.5 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700 dark:bg-zinc-900';
+    $input =
+        'w-full rounded-lg border p-2.5 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700 dark:bg-zinc-900';
 @endphp
 
 <x-layouts::app title="Chat moderation">
@@ -20,7 +21,8 @@
         </div>
 
         @if (session('success'))
-            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" role="status">
+            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                role="status">
                 {{ session('success') }}
             </div>
         @endif
@@ -46,7 +48,8 @@
 
         <div class="space-y-4">
             @forelse ($reports as $report)
-                <article class="space-y-4 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+                <article
+                    class="space-y-4 rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <p class="font-bold">{{ $report->thread?->business?->name ?? 'Business removed' }}</p>
@@ -55,12 +58,14 @@
                                 · {{ $report->created_at?->format('d M Y, H:i') }}
                             </p>
                         </div>
-                        <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $badge[$report->status] ?? $badge['dismissed'] }}">
+                        <span
+                            class="rounded-full px-3 py-1 text-xs font-semibold {{ $badge[$report->status] ?? $badge['dismissed'] }}">
                             {{ ucfirst($report->status) }}
                         </span>
                     </div>
 
-                    <p class="whitespace-pre-wrap rounded-lg bg-zinc-50 p-3 text-sm leading-6 dark:bg-zinc-800">{{ $report->reason }}</p>
+                    <p class="whitespace-pre-wrap rounded-lg bg-zinc-50 p-3 text-sm leading-6 dark:bg-zinc-800">
+                        {{ $report->reason }}</p>
 
                     @if ($report->thread)
                         <a class="inline-flex text-sm font-semibold text-emerald-700 underline dark:text-emerald-400"
@@ -80,11 +85,13 @@
                             </label>
 
                             <label class="text-sm font-medium sm:col-span-2">Review note
-                                <input name="admin_note" maxlength="2000" placeholder="Optional note" class="mt-1 {{ $input }}">
+                                <input name="admin_note" maxlength="2000" placeholder="Optional note"
+                                    class="mt-1 {{ $input }}">
                             </label>
 
                             <div class="flex items-end">
-                                <button type="submit" class="w-full rounded-lg bg-emerald-700 px-4 py-2.5 font-semibold text-white hover:bg-emerald-800">
+                                <button type="submit"
+                                    class="w-full rounded-lg bg-emerald-700 px-4 py-2.5 font-semibold text-white hover:bg-emerald-800">
                                     Save review
                                 </button>
                             </div>
@@ -95,7 +102,8 @@
                                 Reviewed {{ $report->reviewed_at->format('d M Y, H:i') }}.
                             @endif
                             @if ($report->admin_note)
-                                <span class="block text-zinc-700 dark:text-zinc-300"><strong>Note:</strong> {{ $report->admin_note }}</span>
+                                <span class="block text-zinc-700 dark:text-zinc-300"><strong>Note:</strong>
+                                    {{ $report->admin_note }}</span>
                             @endif
                         </div>
                     @endif

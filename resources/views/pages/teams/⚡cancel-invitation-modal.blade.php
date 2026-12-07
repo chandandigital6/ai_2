@@ -14,12 +14,7 @@ new class extends Component {
 
     public string $modalName = 'cancel-invitation';
 
-    public function mount(
-        Team $team,
-        ?string $invitationCode = null,
-        ?string $invitationEmail = null,
-        ?string $modalName = null,
-    ): void
+    public function mount(Team $team, ?string $invitationCode = null, ?string $invitationEmail = null, ?string $modalName = null): void
     {
         $this->team = $team;
         $this->invitationCode = $invitationCode ?? '';
@@ -59,7 +54,8 @@ new class extends Component {
             <flux:modal.close>
                 <flux:button variant="filled">{{ __('Keep invitation') }}</flux:button>
             </flux:modal.close>
-            <flux:button variant="danger" type="submit" data-test="cancel-invitation-confirm">{{ __('Cancel invitation') }}</flux:button>
+            <flux:button variant="danger" type="submit" data-test="cancel-invitation-confirm">
+                {{ __('Cancel invitation') }}</flux:button>
         </div>
     </form>
 </flux:modal>

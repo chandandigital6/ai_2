@@ -39,7 +39,8 @@
         </div>
 
         @if (session('success'))
-            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" role="status">
+            <div class="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                role="status">
                 {{ session('success') }}
             </div>
         @endif
@@ -64,7 +65,8 @@
                 @endforeach
             </select>
 
-            <button type="submit" class="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800">Filter</button>
+            <button type="submit"
+                class="rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800">Filter</button>
 
             @if (request()->filled('search') || request()->filled('status'))
                 <a href="{{ route('growya.support.index') }}" class="text-sm underline">Reset</a>
@@ -94,18 +96,21 @@
                             </td>
                             <td class="whitespace-nowrap p-3">{{ $label($t->category) }}</td>
                             <td class="p-3">
-                                <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $priorityBadge[$t->priority] ?? $priorityBadge['low'] }}">
+                                <span
+                                    class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $priorityBadge[$t->priority] ?? $priorityBadge['low'] }}">
                                     {{ $label($t->priority) }}
                                 </span>
                             </td>
                             <td class="p-3">
-                                <span class="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold {{ $statusBadge[$t->status] ?? $statusBadge['closed'] }}">
+                                <span
+                                    class="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold {{ $statusBadge[$t->status] ?? $statusBadge['closed'] }}">
                                     {{ $label($t->status) }}
                                 </span>
                             </td>
                             @if ($support)
                                 <td class="whitespace-nowrap p-3">{{ $t->creator?->name }}</td>
-                                <td class="whitespace-nowrap p-3 {{ $t->assignee ? '' : 'text-zinc-400' }}">{{ $t->assignee?->name ?? 'Unassigned' }}</td>
+                                <td class="whitespace-nowrap p-3 {{ $t->assignee ? '' : 'text-zinc-400' }}">
+                                    {{ $t->assignee?->name ?? 'Unassigned' }}</td>
                             @endif
                             <td class="whitespace-nowrap p-3 text-zinc-500">{{ $t->updated_at?->format('d M Y') }}</td>
                         </tr>

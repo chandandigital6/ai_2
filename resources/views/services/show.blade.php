@@ -36,7 +36,7 @@
                     class="inline-flex items-center rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white dark:bg-white dark:text-zinc-950">
                     Open Public Enquiry Form
                 </a>
-                
+
                 @if ($canEdit)
                     <a href="{{ route('businesses.services.edit', [$business, $service]) }}"
                         class="rounded-xl bg-zinc-950 px-4 py-2 text-white dark:bg-white dark:text-zinc-950">

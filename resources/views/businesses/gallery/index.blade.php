@@ -103,21 +103,22 @@
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
             @forelse($galleries as $gallery)
-                <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+                <div
+                    class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
 
                     {{-- Media preview --}}
                     <div class="relative aspect-video bg-zinc-100 dark:bg-zinc-800">
 
                         @if ($gallery->is_video)
-                            <video controls preload="metadata" playsinline class="h-full w-full bg-black object-contain">
+                            <video controls preload="metadata" playsinline
+                                class="h-full w-full bg-black object-contain">
                                 <source src="{{ $gallery->media_url }}">
                                 Aapka browser video support nahi karta.
                             </video>
                         @else
                             <a href="{{ $gallery->media_url }}" target="_blank" rel="noopener noreferrer">
-                                <img src="{{ $gallery->media_url }}"
-                                    alt="{{ $gallery->title ?? 'Gallery photo' }}" loading="lazy"
-                                    class="h-full w-full object-cover">
+                                <img src="{{ $gallery->media_url }}" alt="{{ $gallery->title ?? 'Gallery photo' }}"
+                                    loading="lazy" class="h-full w-full object-cover">
                             </a>
                         @endif
 

@@ -5,7 +5,8 @@
                 <h1 class="text-2xl font-bold">Customer 360° — {{ $contact->name }}</h1>
                 <p class="text-sm text-zinc-500">{{ $business->name }} · {{ ucfirst($contact->status) }} ·
                     {{ $contact->user_id ? 'Verified user link #' . $contact->user_id : 'Unlinked/manual contact' }}</p>
-            </div><a class="text-emerald-700 underline" href="{{ route('growya.crm.index', $business) }}">CRM Directory</a>
+            </div><a class="text-emerald-700 underline" href="{{ route('growya.crm.index', $business) }}">CRM
+                Directory</a>
         </div>
         @if (!$contact->user_id)
             <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900">No verified User ID is linked.

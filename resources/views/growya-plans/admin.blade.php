@@ -108,7 +108,8 @@
                             <div>
                                 <label
                                     style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:4px;">Monthly
-                                    (₹)</label>
+                                    (₹)
+                                </label>
                                 <input type="number" step="0.01" min="0" name="monthly_price" required
                                     value="{{ $plan->monthly_price }}"
                                     style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:7px; background:#fff;">

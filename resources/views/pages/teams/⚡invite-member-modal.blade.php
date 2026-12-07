@@ -40,8 +40,7 @@ new class extends Component {
             'expires_at' => now()->addDays(3),
         ]);
 
-        Notification::route('mail', $invitation->email)
-            ->notify(new TeamInvitationNotification($invitation));
+        Notification::route('mail', $invitation->email)->notify(new TeamInvitationNotification($invitation));
 
         $this->reset('inviteEmail', 'inviteRole');
         $this->dispatch('close-modal', name: 'invite-member');
@@ -66,7 +65,8 @@ new class extends Component {
         </div>
 
         <div class="space-y-4">
-            <flux:input wire:model="inviteEmail" type="email" :label="__('Email address')" required data-test="invite-email" />
+            <flux:input wire:model="inviteEmail" type="email" :label="__('Email address')" required
+                data-test="invite-email" />
 
             <flux:select wire:model="inviteRole" :label="__('Role')" data-test="invite-role">
                 @foreach ($this->availableRoles as $role)
@@ -79,7 +79,8 @@ new class extends Component {
             <flux:modal.close>
                 <flux:button variant="filled">{{ __('Cancel') }}</flux:button>
             </flux:modal.close>
-            <flux:button variant="primary" type="submit" data-test="invite-submit">{{ __('Send invitation') }}</flux:button>
+            <flux:button variant="primary" type="submit" data-test="invite-submit">{{ __('Send invitation') }}
+            </flux:button>
         </div>
     </form>
 </flux:modal>

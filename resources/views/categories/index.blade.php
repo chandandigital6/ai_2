@@ -1,4 +1,3 @@
-
 <x-layouts::app :title="'Categories'">
     <div class="mx-auto max-w-7xl space-y-6 p-4 md:p-6">
 
@@ -11,34 +10,33 @@
             </div>
 
             <a href="{{ route('categories.create') }}"
-               class="rounded-xl bg-zinc-950 px-5 py-2.5 font-medium text-white dark:bg-white dark:text-zinc-950">
+                class="rounded-xl bg-zinc-950 px-5 py-2.5 font-medium text-white dark:bg-white dark:text-zinc-950">
                 + Add Category
             </a>
         </div>
 
-        @if(session('success'))
+        @if (session('success'))
             <div class="rounded-xl bg-green-50 p-4 text-green-700 dark:bg-green-950 dark:text-green-200">
                 {{ session('success') }}
             </div>
         @endif
 
-        @if($errors->any())
+        @if ($errors->any())
             <div class="rounded-xl bg-red-50 p-4 text-red-700 dark:bg-red-950 dark:text-red-200">
                 {{ $errors->first() }}
             </div>
         @endif
 
         <form method="GET" action="{{ route('categories.index') }}"
-              class="grid gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700 md:grid-cols-[1fr_220px_auto]">
+            class="grid gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700 md:grid-cols-[1fr_220px_auto]">
 
-            <input name="search" value="{{ request('search') }}"
-                   placeholder="Search categories..."
-                   class="rounded-xl border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
+            <input name="search" value="{{ request('search') }}" placeholder="Search categories..."
+                class="rounded-xl border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
 
             <select name="type"
-                    class="rounded-xl border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
+                class="rounded-xl border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
                 <option value="">All Types</option>
-                @foreach($types as $key => $label)
+                @foreach ($types as $key => $label)
                     <option value="{{ $key }}" @selected(request('type') === $key)>
                         {{ $label }}
                     </option>
@@ -69,14 +67,12 @@
                     @forelse($categories as $category)
                         <tr>
                             <td class="p-4">
-                                @if($category->image)
-                                    <img
-                                        src="{{ asset('storage/' . $category->image) }}"
-                                        class="h-12 w-12 rounded-lg object-cover"
-                                        alt="{{ $category->name }}"
-                                    >
+                                @if ($category->image)
+                                    <img src="{{ asset('storage/' . $category->image) }}"
+                                        class="h-12 w-12 rounded-lg object-cover" alt="{{ $category->name }}">
                                 @else
-                                    <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-zinc-100 text-xs dark:bg-zinc-800">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-zinc-100 text-xs dark:bg-zinc-800">
                                         No Image
                                     </div>
                                 @endif
@@ -112,13 +108,12 @@
                             <td class="p-4">
                                 <div class="flex items-center gap-3">
                                     <a href="{{ route('categories.edit', $category) }}"
-                                       class="font-medium text-blue-600 dark:text-blue-400">
+                                        class="font-medium text-blue-600 dark:text-blue-400">
                                         Edit
                                     </a>
 
-                                    <form method="POST"
-                                          action="{{ route('categories.destroy', $category) }}"
-                                          onsubmit="return confirm('Delete this category?')">
+                                    <form method="POST" action="{{ route('categories.destroy', $category) }}"
+                                        onsubmit="return confirm('Delete this category?')">
                                         @csrf
                                         @method('DELETE')
                                         <button class="font-medium text-red-600">

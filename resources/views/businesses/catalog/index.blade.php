@@ -37,7 +37,8 @@
                         class="ml-2 text-sm font-normal text-zinc-500">{{ $kind === 'categories' ? ucfirst($item->category_type) : $item->values->count() . ' values' }}</span>
                 </summary>
                 @if ($canManage)
-                    <form method="POST" action="{{ route('businesses.catalog.update', [$business, $kind, $item->id]) }}"
+                    <form method="POST"
+                        action="{{ route('businesses.catalog.update', [$business, $kind, $item->id]) }}"
                         class="mt-4 space-y-4">@csrf @method('PUT') @include('businesses.catalog.fields', ['record' => $item])<button
                             class="rounded-xl bg-emerald-700 px-5 py-2 text-white">Save</button></form>
                 @endif
@@ -65,7 +66,8 @@
                     @endif
                 @endif
                 @if ($canManage)
-                    <form method="POST" action="{{ route('businesses.catalog.destroy', [$business, $kind, $item->id]) }}"
+                    <form method="POST"
+                        action="{{ route('businesses.catalog.destroy', [$business, $kind, $item->id]) }}"
                         class="mt-4"
                         onsubmit="return confirm('Delete this catalog entry? Entries in use cannot be deleted.')">@csrf
                         @method('DELETE')<button class="text-sm text-red-600">Delete

@@ -1,7 +1,8 @@
 <header class="sticky top-0 z-50 border-b border-white/10 bg-[#050e09]/88 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-8">
         <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3">
-            <img src="{{ asset('assets/logo.jpeg') }}" class="h-11 w-11 rounded-2xl object-cover ring-1 ring-white/15" alt="SPINCRASHAPK">
+            <img src="{{ asset('assets/logo.jpeg') }}" class="h-11 w-11 rounded-2xl object-cover ring-1 ring-white/15"
+                alt="SPINCRASHAPK">
             <div class="min-w-0">
                 <div class="truncate font-black tracking-wide">SPINCRASHAPK</div>
                 <div class="hidden text-[11px] text-brand-300 sm:block">Android Games • APK Library</div>
@@ -16,7 +17,7 @@
         </nav>
 
         <a href="https://t.me/spincrashapk" target="_blank" rel="noopener"
-           class="rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-extrabold hover:bg-brand-400">
+            class="rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-extrabold hover:bg-brand-400">
             ✈ Telegram Updates
         </a>
     </div>

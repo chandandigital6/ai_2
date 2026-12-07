@@ -8,8 +8,12 @@
             </div><a class="g-btn g-btn-secondary" href="{{ route('profile.edit') }}"><x-growya.icon name="settings" />Edit
                 profile</a>
         </div>
-        @foreach($businesses as $setupBusiness)
-            @include('businesses.partials.setup-progress', ['business' => $setupBusiness, 'setup' => $setups[$setupBusiness->id] ?? null, 'compact' => true])
+        @foreach ($businesses as $setupBusiness)
+            @include('businesses.partials.setup-progress', [
+                'business' => $setupBusiness,
+                'setup' => $setups[$setupBusiness->id] ?? null,
+                'compact' => true,
+            ])
         @endforeach
         <section class="g-hero">
             <div>

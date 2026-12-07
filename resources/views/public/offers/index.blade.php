@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Current Offers & Promotions | Growya</title>
     <meta name="description" content="Explore current promotions from active, approved businesses on Growya.">
-    
-@include('public.partials.assets')
+
+    @include('public.partials.assets')
 </head>
 
 <body class="g-public">

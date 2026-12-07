@@ -41,14 +41,10 @@ new class extends Component {
 
         $user = Auth::user();
 
-        $fallbackTeam = $user->isCurrentTeam($this->team)
-            ? $user->fallbackTeam($this->team)
-            : null;
+        $fallbackTeam = $user->isCurrentTeam($this->team) ? $user->fallbackTeam($this->team) : null;
 
         DB::transaction(function () use ($user) {
-            User::where('current_team_id', $this->team->id)
-                ->where('id', '!=', $user->id)
-                ->each(fn (User $affectedUser) => $affectedUser->switchTeam($affectedUser->personalTeam()));
+            User::where('current_team_id', $this->team->id)->where('id', '!=', $user->id)->each(fn(User $affectedUser) => $affectedUser->switchTeam($affectedUser->personalTeam()));
 
             $this->team->invitations()->delete();
             $this->team->memberships()->delete();
@@ -84,7 +80,8 @@ new class extends Component {
         </div>
 
         <div class="space-y-4">
-            <flux:input wire:model="deleteName" :label="$this->deleteConfirmLabel" required data-test="delete-team-name" />
+            <flux:input wire:model="deleteName" :label="$this->deleteConfirmLabel" required
+                data-test="delete-team-name" />
         </div>
 
         <div class="flex justify-end space-x-2 rtl:space-x-reverse">

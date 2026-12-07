@@ -22,7 +22,8 @@
                         <div class="font-semibold text-zinc-900 dark:text-white">{{ $business->name }} <span
                                 class="text-xs font-normal text-zinc-500">#{{ $business->id }}</span></div>
                         <p class="text-sm text-zinc-500">Current owner: {{ $business->owner?->name ?? 'Not assigned' }}
-                            (ID {{ $business->owner_id ?? '—' }})</p>
+                            (ID {{ $business->owner_id ?? '—' }})
+                        </p>
                     </div>
                     <a href="{{ route('growya.ownership.edit', $business) }}"
                         class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Manage

@@ -11,10 +11,16 @@
         // ---- Derived numbers ----
         $avgOrder = $stats['paid_orders'] > 0 ? $stats['paid_sales'] / $stats['paid_orders'] : 0;
         $paidRate = $stats['orders'] > 0 ? ($stats['paid_orders'] / $stats['orders']) * 100 : 0;
-        $ctr = $stats['promotion_impressions'] > 0 ? ($stats['promotion_clicks'] / $stats['promotion_impressions']) * 100 : 0;
+        $ctr =
+            $stats['promotion_impressions'] > 0
+                ? ($stats['promotion_clicks'] / $stats['promotion_impressions']) * 100
+                : 0;
 
         // ---- Quick date presets ----
-        $preset = fn($from, $to) => route($baseRoute, $params + ['from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d')]);
+        $preset = fn($from, $to) => route(
+            $baseRoute,
+            $params + ['from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d')],
+        );
         $presets = [
             'Today' => [now(), now()],
             'Last 7 days' => [now()->subDays(6), now()],
@@ -56,7 +62,12 @@
         $hero = [
             ['Paid order value', $money($stats['paid_sales']), 'Paid, non-cancelled orders', 'border-t-emerald-600'],
             ['Orders placed', $num($stats['orders']), $num($stats['pending_orders']) . ' pending', 'border-t-blue-500'],
-            ['Paid orders', $num($stats['paid_orders']), number_format($paidRate, 1) . '% of orders paid', 'border-t-indigo-500'],
+            [
+                'Paid orders',
+                $num($stats['paid_orders']),
+                number_format($paidRate, 1) . '% of orders paid',
+                'border-t-indigo-500',
+            ],
             ['Avg. paid order', $money($avgOrder), 'Paid value ÷ paid orders', 'border-t-amber-500'],
         ];
     @endphp
@@ -103,10 +114,12 @@
 
             <form method="GET" action="{{ route($baseRoute, $params) }}" class="flex flex-wrap items-end gap-3">
                 <label class="grid gap-1 text-sm font-medium">From
-                    <input required type="date" name="from" value="{{ $filters['from'] }}" class="{{ $dateInput }}">
+                    <input required type="date" name="from" value="{{ $filters['from'] }}"
+                        class="{{ $dateInput }}">
                 </label>
                 <label class="grid gap-1 text-sm font-medium">To
-                    <input required type="date" name="to" value="{{ $filters['to'] }}" class="{{ $dateInput }}">
+                    <input required type="date" name="to" value="{{ $filters['to'] }}"
+                        class="{{ $dateInput }}">
                 </label>
                 <button type="submit"
                     class="rounded-lg bg-zinc-900 px-5 py-2.5 font-semibold text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900">
@@ -121,7 +134,8 @@
             @foreach ($hero as [$label, $value, $hint, $accent])
                 <div class="{{ $card }} border-t-4 {{ $accent }}">
                     <p class="text-xs font-semibold uppercase tracking-wide text-zinc-500">{{ $label }}</p>
-                    <p class="mt-2 break-words text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl">{{ $value }}</p>
+                    <p class="mt-2 break-words text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl">
+                        {{ $value }}</p>
                     <p class="mt-1 text-xs text-zinc-500">{{ $hint }}</p>
                 </div>
             @endforeach
@@ -137,14 +151,16 @@
                     </p>
                 </div>
                 @if ($peak && $peak['sales'] > 0)
-                    <p class="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                    <p
+                        class="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
                         Best day: {{ $peak['label'] }} · {{ $money($peak['sales']) }}
                     </p>
                 @endif
             </div>
 
             @if ($stats['orders'] === 0)
-                <p class="mt-6 rounded-xl border border-dashed p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">
+                <p
+                    class="mt-6 rounded-xl border border-dashed p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">
                     Is date range mein koi order nahi hai.
                 </p>
             @else
@@ -165,7 +181,8 @@
                                     <div class="w-full rounded-t bg-emerald-500 transition group-hover:bg-emerald-700"
                                         style="height: {{ $h }}%"></div>
                                     @if ($d['sales'] == 0 && $d['orders'] > 0)
-                                        <div class="absolute bottom-0 h-1 w-full rounded bg-zinc-300 dark:bg-zinc-600"></div>
+                                        <div class="absolute bottom-0 h-1 w-full rounded bg-zinc-300 dark:bg-zinc-600">
+                                        </div>
                                     @endif
                                 </div>
                             @endforeach
@@ -180,7 +197,8 @@
                         </div>
                     </div>
                 </div>
-                <p class="mt-3 text-xs text-zinc-400">Bar par mouse le jao (ya tap karo) to din ki detail dikhegi. Grey line = us din order aaye par paid nahi hue.</p>
+                <p class="mt-3 text-xs text-zinc-400">Bar par mouse le jao (ya tap karo) to din ki detail dikhegi. Grey
+                    line = us din order aaye par paid nahi hue.</p>
             @endif
         </section>
 
@@ -189,28 +207,60 @@
             <section class="{{ $card }}">
                 <h2 class="mb-3 font-bold">Enquiries</h2>
                 <dl class="space-y-3 text-sm">
-                    <div class="flex justify-between"><dt class="text-zinc-500">Product enquiries</dt><dd class="font-semibold">{{ $num($stats['product_enquiries']) }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-zinc-500">Service enquiries</dt><dd class="font-semibold">{{ $num($stats['service_enquiries']) }}</dd></div>
-                    <div class="flex justify-between border-t pt-3 dark:border-zinc-700"><dt class="font-semibold">Total</dt><dd class="font-bold">{{ $num($stats['product_enquiries'] + $stats['service_enquiries']) }}</dd></div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Product enquiries</dt>
+                        <dd class="font-semibold">{{ $num($stats['product_enquiries']) }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Service enquiries</dt>
+                        <dd class="font-semibold">{{ $num($stats['service_enquiries']) }}</dd>
+                    </div>
+                    <div class="flex justify-between border-t pt-3 dark:border-zinc-700">
+                        <dt class="font-semibold">Total</dt>
+                        <dd class="font-bold">{{ $num($stats['product_enquiries'] + $stats['service_enquiries']) }}
+                        </dd>
+                    </div>
                 </dl>
             </section>
 
             <section class="{{ $card }}">
                 <h2 class="mb-3 font-bold">Money records</h2>
                 <dl class="space-y-3 text-sm">
-                    <div class="flex justify-between"><dt class="text-zinc-500">Refunds recorded</dt><dd class="font-semibold">{{ $money($stats['refunds_recorded']) }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-zinc-500">Subscription payments<br><span class="text-xs">admin-recorded</span></dt><dd class="font-semibold">{{ $money($stats['subscription_payments_recorded']) }}</dd></div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Refunds recorded</dt>
+                        <dd class="font-semibold">{{ $money($stats['refunds_recorded']) }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Subscription payments<br><span class="text-xs">admin-recorded</span>
+                        </dt>
+                        <dd class="font-semibold">{{ $money($stats['subscription_payments_recorded']) }}</dd>
+                    </div>
                 </dl>
             </section>
 
             <section class="{{ $card }}">
                 <h2 class="mb-3 font-bold">Promotions</h2>
                 <dl class="space-y-3 text-sm">
-                    <div class="flex justify-between"><dt class="text-zinc-500">Approvals</dt><dd class="font-semibold">{{ $num($stats['promotion_approvals']) }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-zinc-500">Approved amount*</dt><dd class="font-semibold">{{ $money($stats['promotion_amount_verified']) }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-zinc-500">Impressions</dt><dd class="font-semibold">{{ $num($stats['promotion_impressions']) }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-zinc-500">Clicks</dt><dd class="font-semibold">{{ $num($stats['promotion_clicks']) }}</dd></div>
-                    <div class="flex justify-between border-t pt-3 dark:border-zinc-700"><dt class="font-semibold">CTR</dt><dd class="font-bold">{{ number_format($ctr, 2) }}%</dd></div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Approvals</dt>
+                        <dd class="font-semibold">{{ $num($stats['promotion_approvals']) }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Approved amount*</dt>
+                        <dd class="font-semibold">{{ $money($stats['promotion_amount_verified']) }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Impressions</dt>
+                        <dd class="font-semibold">{{ $num($stats['promotion_impressions']) }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-zinc-500">Clicks</dt>
+                        <dd class="font-semibold">{{ $num($stats['promotion_clicks']) }}</dd>
+                    </div>
+                    <div class="flex justify-between border-t pt-3 dark:border-zinc-700">
+                        <dt class="font-semibold">CTR</dt>
+                        <dd class="font-bold">{{ number_format($ctr, 2) }}%</dd>
+                    </div>
                 </dl>
             </section>
         </div>
@@ -231,7 +281,8 @@
         {{-- Products + statuses --}}
         <div class="grid gap-5 lg:grid-cols-3">
             <section class="{{ $card }} overflow-x-auto lg:col-span-2">
-                <h2 class="mb-4 text-lg font-bold">Top-selling products <span class="text-sm font-normal text-zinc-500">(paid orders)</span></h2>
+                <h2 class="mb-4 text-lg font-bold">Top-selling products <span
+                        class="text-sm font-normal text-zinc-500">(paid orders)</span></h2>
 
                 <table class="w-full text-left text-sm">
                     <thead>
@@ -251,11 +302,15 @@
                                 <td class="py-2.5 text-right font-semibold">{{ $money($item->gross_item_value) }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="4" class="py-8 text-center text-zinc-500">Is range mein koi paid product nahi mila.</td></tr>
+                            <tr>
+                                <td colspan="4" class="py-8 text-center text-zinc-500">Is range mein koi paid
+                                    product nahi mila.</td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
-                <p class="mt-3 text-xs text-zinc-500">Item value order-level discount, refund aur tax se pehle ki hai.</p>
+                <p class="mt-3 text-xs text-zinc-500">Item value order-level discount, refund aur tax se pehle ki hai.
+                </p>
             </section>
 
             <section class="{{ $card }}">
@@ -267,10 +322,13 @@
                         <div>
                             <div class="mb-1 flex justify-between text-sm">
                                 <span>{{ ucfirst($status->status) }}</span>
-                                <span class="font-semibold">{{ $num($status->total) }} <span class="font-normal text-zinc-400">· {{ number_format($pct, 0) }}%</span></span>
+                                <span class="font-semibold">{{ $num($status->total) }} <span
+                                        class="font-normal text-zinc-400">·
+                                        {{ number_format($pct, 0) }}%</span></span>
                             </div>
                             <div class="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                <div class="h-full rounded-full {{ $statusBar[$status->status] ?? 'bg-zinc-400' }}" style="width: {{ $pct }}%"></div>
+                                <div class="h-full rounded-full {{ $statusBar[$status->status] ?? 'bg-zinc-400' }}"
+                                    style="width: {{ $pct }}%"></div>
                             </div>
                         </div>
                     @empty
@@ -284,7 +342,8 @@
         @if ($isAdmin)
             @php $topSales = max(1, (float) $businessPerformance->max('paid_sales')); @endphp
             <section class="{{ $card }} overflow-x-auto">
-                <h2 class="mb-4 text-lg font-bold">Business performance <span class="text-sm font-normal text-zinc-500">(top 15)</span></h2>
+                <h2 class="mb-4 text-lg font-bold">Business performance <span
+                        class="text-sm font-normal text-zinc-500">(top 15)</span></h2>
 
                 <table class="w-full text-left text-sm">
                     <thead>
@@ -304,13 +363,17 @@
                                 <td class="py-2.5 text-right">{{ $num($row->order_count) }}</td>
                                 <td class="py-2.5 pl-4">
                                     <div class="h-2 w-32 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                        <div class="h-full rounded-full bg-emerald-500" style="width: {{ ((float) $row->paid_sales / $topSales) * 100 }}%"></div>
+                                        <div class="h-full rounded-full bg-emerald-500"
+                                            style="width: {{ ((float) $row->paid_sales / $topSales) * 100 }}%"></div>
                                     </div>
                                 </td>
                                 <td class="py-2.5 text-right font-semibold">{{ $money($row->paid_sales) }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-8 text-center text-zinc-500">Is range mein kisi business ke order nahi hain.</td></tr>
+                            <tr>
+                                <td colspan="5" class="py-8 text-center text-zinc-500">Is range mein kisi business
+                                    ke order nahi hain.</td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -318,14 +381,19 @@
         @endif
 
         {{-- Definitions --}}
-        <details class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100">
+        <details
+            class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100">
             <summary class="cursor-pointer text-sm font-semibold">Reporting definitions (padhna zaroori hai)</summary>
             <div class="mt-3 space-y-2">
                 <p><strong>Paid order value</strong> marketplace sales hai, Growya ki apni revenue nahi.</p>
-                <p><strong>Subscription payments</strong> (<code>admin_recorded</code>) admin ke manual records hain, bank se reconcile nahi hain.</p>
-                <p><strong>*Promotion amount</strong> package ki <em>current</em> price se nikla hai, kyunki schema mein price snapshot save nahi hota. Ise audited revenue na maanein.</p>
-                <p><strong>Promotion clicks/impressions</strong> selected period mein bani promotions ke lifetime counters hain, event-date analytics nahi.</p>
-                <p><strong>Refund records</strong> manually record kiye gaye refunds dikhate hain, confirmed bank transfer nahi.</p>
+                <p><strong>Subscription payments</strong> (<code>admin_recorded</code>) admin ke manual records hain,
+                    bank se reconcile nahi hain.</p>
+                <p><strong>*Promotion amount</strong> package ki <em>current</em> price se nikla hai, kyunki schema mein
+                    price snapshot save nahi hota. Ise audited revenue na maanein.</p>
+                <p><strong>Promotion clicks/impressions</strong> selected period mein bani promotions ke lifetime
+                    counters hain, event-date analytics nahi.</p>
+                <p><strong>Refund records</strong> manually record kiye gaye refunds dikhate hain, confirmed bank
+                    transfer nahi.</p>
             </div>
         </details>
     </main>

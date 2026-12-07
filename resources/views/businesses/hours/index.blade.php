@@ -1,5 +1,4 @@
-
-<x-layouts::app :title="'Business Hours - '.$business->name">
+<x-layouts::app :title="'Business Hours - ' . $business->name">
 
     <div class="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
 
@@ -16,10 +15,8 @@
                 </p>
             </div>
 
-            <a
-                href="{{ route('businesses.show', $business) }}"
-                class="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium dark:border-zinc-700"
-            >
+            <a href="{{ route('businesses.show', $business) }}"
+                class="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium dark:border-zinc-700">
                 Back to Business
             </a>
         </div>
@@ -42,11 +39,8 @@
             </div>
         @endif
 
-        <form
-            method="POST"
-            action="{{ route('businesses.hours.store', $business) }}"
-            class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
-        >
+        <form method="POST" action="{{ route('businesses.hours.store', $business) }}"
+            class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
             @csrf
 
             <div class="border-b border-zinc-200 p-5 dark:border-zinc-700">
@@ -62,34 +56,24 @@
             <div class="divide-y divide-zinc-200 dark:divide-zinc-700">
 
                 @foreach ($days as $dayNumber => $dayName)
-
                     @php
                         $hour = $hours->get($dayNumber);
 
-                        $isClosed = (bool) old(
-                            "hours.$dayNumber.is_closed",
-                            $hour?->is_closed ?? ($dayNumber === 0)
-                        );
+                        $isClosed = (bool) old("hours.$dayNumber.is_closed", $hour?->is_closed ?? $dayNumber === 0);
 
                         $openTime = old(
                             "hours.$dayNumber.open_time",
-                            $hour?->open_time
-                                ? substr($hour->open_time, 0, 5)
-                                : '10:00'
+                            $hour?->open_time ? substr($hour->open_time, 0, 5) : '10:00',
                         );
 
                         $closeTime = old(
                             "hours.$dayNumber.close_time",
-                            $hour?->close_time
-                                ? substr($hour->close_time, 0, 5)
-                                : '20:00'
+                            $hour?->close_time ? substr($hour->close_time, 0, 5) : '20:00',
                         );
                     @endphp
 
-                    <div
-                        class="grid gap-4 p-5 md:grid-cols-[150px_1fr_1fr_130px] md:items-center"
-                        data-business-hour-row
-                    >
+                    <div class="grid gap-4 p-5 md:grid-cols-[150px_1fr_1fr_130px] md:items-center"
+                        data-business-hour-row>
 
                         {{-- Day --}}
                         <div class="font-semibold text-zinc-900 dark:text-white">
@@ -102,14 +86,9 @@
                                 Opening Time
                             </span>
 
-                            <input
-                                type="time"
-                                name="hours[{{ $dayNumber }}][open_time]"
-                                value="{{ $openTime }}"
-                                data-hour-time
-                                @disabled($isClosed)
-                                class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-zinc-900 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                            >
+                            <input type="time" name="hours[{{ $dayNumber }}][open_time]"
+                                value="{{ $openTime }}" data-hour-time @disabled($isClosed)
+                                class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-zinc-900 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                         </label>
 
                         {{-- Closing Time --}}
@@ -118,33 +97,18 @@
                                 Closing Time
                             </span>
 
-                            <input
-                                type="time"
-                                name="hours[{{ $dayNumber }}][close_time]"
-                                value="{{ $closeTime }}"
-                                data-hour-time
-                                @disabled($isClosed)
-                                class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-zinc-900 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                            >
+                            <input type="time" name="hours[{{ $dayNumber }}][close_time]"
+                                value="{{ $closeTime }}" data-hour-time @disabled($isClosed)
+                                class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-zinc-900 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                         </label>
 
                         {{-- Closed Day --}}
                         <label class="flex items-center gap-2 pt-4 md:pt-0">
 
-                            <input
-                                type="hidden"
-                                name="hours[{{ $dayNumber }}][is_closed]"
-                                value="0"
-                            >
+                            <input type="hidden" name="hours[{{ $dayNumber }}][is_closed]" value="0">
 
-                            <input
-                                type="checkbox"
-                                name="hours[{{ $dayNumber }}][is_closed]"
-                                value="1"
-                                data-hour-closed
-                                @checked($isClosed)
-                                class="h-4 w-4 rounded border-zinc-300"
-                            >
+                            <input type="checkbox" name="hours[{{ $dayNumber }}][is_closed]" value="1"
+                                data-hour-closed @checked($isClosed) class="h-4 w-4 rounded border-zinc-300">
 
                             <span class="text-sm font-medium">
                                 Closed
@@ -152,21 +116,19 @@
                         </label>
 
                     </div>
-
                 @endforeach
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 p-5 dark:border-zinc-700">
+            <div
+                class="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 p-5 dark:border-zinc-700">
 
                 <p class="text-sm text-zinc-500">
                     Closed days will not have opening or closing times.
                 </p>
 
                 @can('update', $business)
-                    <button
-                        type="submit"
-                        class="rounded-xl bg-zinc-950 px-6 py-2.5 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-zinc-950"
-                    >
+                    <button type="submit"
+                        class="rounded-xl bg-zinc-950 px-6 py-2.5 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-zinc-950">
                         Save Business Hours
                     </button>
                 @endcan

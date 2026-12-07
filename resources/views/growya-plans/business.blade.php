@@ -74,7 +74,7 @@
         {{-- Subscription History --}}
         <section class="g-panel" style="padding:1.5rem; border-radius:12px; background:#fff; border:1px solid #e2e8f0;">
             <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">Subscription history</h2>
-           
+
             <div class="g-table-wrap" style="overflow-x:auto;">
                 <table class="g-table" style="width:100%; text-align:left; border-collapse:collapse;">
                     <thead>

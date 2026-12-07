@@ -10,15 +10,15 @@
             @forelse($offers as $offer)
                 <div class="overflow-hidden rounded-2xl border bg-white shadow-sm">
                     @if ($offer->banner)
-                        <img class="aspect-video w-full object-cover"
-                            src="{{ asset('storage/' . $offer->banner) }}"
+                        <img class="aspect-video w-full object-cover" src="{{ asset('storage/' . $offer->banner) }}"
                             alt="{{ $offer->title }}">
                     @endif
                     <div class="space-y-3 p-5">
                         <h2 class="text-xl font-bold">{{ $offer->title }}</h2>
                         <div class="font-semibold text-emerald-700">
                             @if ($offer->offer_type === 'percentage')
-                                {{ rtrim(rtrim(number_format((float) $offer->discount_value, 2, '.', ''), '0'), '.') }}% discount
+                                {{ rtrim(rtrim(number_format((float) $offer->discount_value, 2, '.', ''), '0'), '.') }}%
+                                discount
                             @elseif($offer->offer_type === 'fixed')
                                 ₹{{ number_format((float) $offer->discount_value, 2) }} discount
                             @else

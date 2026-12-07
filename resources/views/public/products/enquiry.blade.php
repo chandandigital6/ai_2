@@ -5,14 +5,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Enquire - {{ $product->name }}</title>
-    
-      
 
-@include('public.partials.assets')
+
+
+    @include('public.partials.assets')
 </head>
 
 <body class="g-public">
-@include('public.partials.site-header')
+    @include('public.partials.site-header')
 
     <main id="main-content" class="mx-auto max-w-xl px-4 py-12"><a class="text-emerald-700 underline"
             href="{{ route('public.business.product', [$business->slug, $product->slug]) }}">← Back to product</a>
@@ -43,7 +43,7 @@
                     your enquiry.</p>
             </form>
     </main>
-@include('public.partials.site-footer')
+    @include('public.partials.site-footer')
 </body>
 
 </html>

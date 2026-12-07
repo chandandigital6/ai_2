@@ -32,10 +32,10 @@
     <label class="block space-y-1.5">
         <span class="text-sm font-medium">Business username / share ID {{ !$editing ? '*' : '' }}</span>
         <input name="business_username" value="{{ old('business_username', $business->business_username ?? '') }}"
-            minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,29}" @required(!$editing)
-            @readonly($editing && !empty($business->business_username)) placeholder="realvictorygroups"
-            class="w-full rounded-xl border px-3 py-2.5 dark:bg-zinc-800">
-        <span class="block text-xs text-zinc-500">3-30 letters, numbers, underscores or hyphens; start with a letter or number. Saved in lowercase and cannot be changed after saving, so your share link stays stable.</span>
+            minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,29}" @required(!$editing) @readonly($editing && !empty($business->business_username))
+            placeholder="realvictorygroups" class="w-full rounded-xl border px-3 py-2.5 dark:bg-zinc-800">
+        <span class="block text-xs text-zinc-500">3-30 letters, numbers, underscores or hyphens; start with a letter or
+            number. Saved in lowercase and cannot be changed after saving, so your share link stays stable.</span>
     </label>
     <x-growya.place-search />
     <input type="hidden" name="google_place_id" value="{{ old('google_place_id', $business->google_place_id ?? '') }}">
@@ -43,7 +43,8 @@
         @foreach (['latitude' => 'Latitude', 'longitude' => 'Longitude'] as $coordinate => $label)
             <label class="block space-y-1.5"><span class="text-sm font-medium">{{ $label }}</span>
                 <input name="{{ $coordinate }}" type="number" step="any"
-                    min="{{ $coordinate === 'latitude' ? -90 : -180 }}" max="{{ $coordinate === 'latitude' ? 90 : 180 }}"
+                    min="{{ $coordinate === 'latitude' ? -90 : -180 }}"
+                    max="{{ $coordinate === 'latitude' ? 90 : 180 }}"
                     value="{{ old($coordinate, $business->$coordinate ?? '') }}"
                     class="w-full rounded-xl border px-3 py-2.5 dark:bg-zinc-800">
             </label>

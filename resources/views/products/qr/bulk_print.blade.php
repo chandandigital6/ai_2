@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Bulk Product QR Labels</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             font-family: Arial, sans-serif;
@@ -40,8 +42,15 @@
             break-inside: avoid;
         }
 
-        .business { font-size: 11px; font-weight: bold; }
-        .product { font-size: 12px; font-weight: bold; }
+        .business {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .product {
+            font-size: 12px;
+            font-weight: bold;
+        }
 
         .qr {
             display: block;
@@ -51,8 +60,14 @@
             object-fit: contain;
         }
 
-        .meta { font-size: 10px; }
-        .price { font-size: 13px; font-weight: bold; }
+        .meta {
+            font-size: 10px;
+        }
+
+        .price {
+            font-size: 13px;
+            font-weight: bold;
+        }
 
         @page {
             size: A4 portrait;
@@ -60,8 +75,13 @@
         }
 
         @media print {
-            .toolbar { display: none; }
-            body { padding: 0; }
+            .toolbar {
+                display: none;
+            }
+
+            body {
+                padding: 0;
+            }
         }
     </style>
 </head>
@@ -76,23 +96,19 @@
 
     <div class="labels">
 
-        @foreach($products as $product)
+        @foreach ($products as $product)
             <div class="label">
                 <div class="business">{{ $business->name }}</div>
                 <div class="product">{{ $product->name }}</div>
 
-                <img
-                    class="qr"
-                    src="{{ asset('storage/' . $product->qr_code) }}"
-                    alt="QR Code"
-                >
+                <img class="qr" src="{{ asset('storage/' . $product->qr_code) }}" alt="QR Code">
 
                 <div class="meta">
                     SKU: {{ $product->sku ?: 'N/A' }}
                 </div>
 
                 <div class="price">
-                    ₹{{ number_format((float)($product->offer_price ?? $product->price), 2) }}
+                    ₹{{ number_format((float) ($product->offer_price ?? $product->price), 2) }}
                 </div>
             </div>
         @endforeach
@@ -100,4 +116,5 @@
     </div>
 
 </body>
+
 </html>

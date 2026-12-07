@@ -15,12 +15,7 @@ new class extends Component {
 
     public string $modalName = 'remove-member';
 
-    public function mount(
-        Team $team,
-        ?int $memberId = null,
-        ?string $memberName = null,
-        ?string $modalName = null,
-    ): void
+    public function mount(Team $team, ?int $memberId = null, ?string $memberName = null, ?string $modalName = null): void
     {
         $this->team = $team;
         $this->memberId = $memberId;
@@ -38,9 +33,7 @@ new class extends Component {
             $this->memberName = $user->name;
         }
 
-        $this->team->memberships()
-            ->where('user_id', $user->id)
-            ->delete();
+        $this->team->memberships()->where('user_id', $user->id)->delete();
 
         if ($user->isCurrentTeam($this->team)) {
             $user->switchTeam($user->personalTeam());
@@ -66,7 +59,8 @@ new class extends Component {
             <flux:modal.close>
                 <flux:button variant="filled">{{ __('Cancel') }}</flux:button>
             </flux:modal.close>
-            <flux:button variant="danger" type="submit" data-test="remove-member-confirm">{{ __('Remove member') }}</flux:button>
+            <flux:button variant="danger" type="submit" data-test="remove-member-confirm">{{ __('Remove member') }}
+            </flux:button>
         </div>
     </form>
 </flux:modal>

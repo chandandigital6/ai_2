@@ -1,249 +1,210 @@
+<x-layouts::app :title="'Product Photos - ' . $product->name" :business="$business">
 
-<x-layouts::app :title="'Product Photos - '.$product->name" :business="$business">
+    <div class="pc-workspace">
+        @include('products.partials.header', ['heading' => 'Product photos'])
+        <div class="pc-alert">Main photo is the first image customers see. Gallery photos show extra angles. Mark an
+            uploaded photo as featured to use it as the main photo.</div>
 
-<div class="pc-workspace">
-@include('products.partials.header',['heading'=>'Product photos'])
-<div class="pc-alert">Main photo is the first image customers see. Gallery photos show extra angles. Mark an uploaded photo as featured to use it as the main photo.</div>
+        @php
+            $canEdit = app(\App\Services\BusinessAccessService::class)->can(
+                auth()->user(),
+                $business,
+                'products.update',
+            );
+        @endphp
 
-    @php
-        $canEdit = app(
-            \App\Services\BusinessAccessService::class
-        )->can(
-            auth()->user(),
-            $business,
-            'products.update'
-        );
-    @endphp
+        {{-- Header --}}
 
-    {{-- Header --}}
-    
 
-    
 
-    
 
-    {{-- Multiple Image Upload --}}
-    @if($canEdit)
-        <form
-            method="POST"
-            enctype="multipart/form-data"
-            action="{{ route('businesses.products.gallery.store', [$business, $product]) }}"
-            class="space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900"
-        >
-            @csrf
 
-            <div>
-                <h2 class="text-lg font-semibold">
-                    Upload Product Images
-                </h2>
 
-                <p class="mt-1 text-sm text-zinc-500">
-                    Upload up to 10 images at once.
-                    Maximum 3 MB per image.
-                </p>
-            </div>
+        {{-- Multiple Image Upload --}}
+        @if ($canEdit)
+            <form method="POST" enctype="multipart/form-data"
+                action="{{ route('businesses.products.gallery.store', [$business, $product]) }}"
+                class="space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900">
+                @csrf
 
-            <input
-                id="product-gallery-upload"
-                type="file"
-                name="images[]"
-                accept=".jpg,.jpeg,.png,.webp"
-                multiple
-                required
-                class="block w-full rounded-xl border border-zinc-300 p-3 text-sm dark:border-zinc-700"
-            >
+                <div>
+                    <h2 class="text-lg font-semibold">
+                        Upload Product Images
+                    </h2>
 
-            <div
-                id="gallery-upload-preview"
-                class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5"
-            ></div>
-
-            <button
-                type="submit"
-                class="rounded-xl bg-zinc-950 px-6 py-2.5 font-semibold text-white dark:bg-white dark:text-zinc-950"
-            >
-                Upload Images
-            </button>
-        </form>
-    @endif
-
-    {{-- Gallery Count --}}
-    <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold">
-            Product Images
-        </h2>
-
-        <span class="text-sm text-zinc-500">
-            {{ $images->count() }} Images
-        </span>
-    </div>
-
-    {{-- Image Listing --}}
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-        @forelse($images as $image)
-
-            <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
-
-                <div class="relative bg-zinc-100 dark:bg-zinc-800">
-
-                    <img
-                        src="{{ asset('storage/' . $image->image) }}"
-                        alt="{{ $image->alt_text ?: $product->name }}"
-                        class="h-56 w-full object-contain"
-                        loading="lazy"
-                    >
-
-                    @if($product->featured_image === $image->image)
-                        <span class="absolute left-3 top-3 rounded-lg bg-green-600 px-3 py-1 text-xs font-semibold text-white">
-                            Featured
-                        </span>
-                    @endif
-
+                    <p class="mt-1 text-sm text-zinc-500">
+                        Upload up to 10 images at once.
+                        Maximum 3 MB per image.
+                    </p>
                 </div>
 
-                <div class="space-y-4 p-4">
+                <input id="product-gallery-upload" type="file" name="images[]" accept=".jpg,.jpeg,.png,.webp" multiple
+                    required class="block w-full rounded-xl border border-zinc-300 p-3 text-sm dark:border-zinc-700">
 
-                    <form
-                        method="POST"
-                        action="{{ route('businesses.products.gallery.update', [$business, $product, $image]) }}"
-                        class="space-y-3"
-                    >
-                        @csrf
-                        @method('PUT')
+                <div id="gallery-upload-preview" class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5"></div>
 
-                        <label class="block space-y-1">
-                            <span class="text-xs text-zinc-500">
-                                Alt Text
+                <button type="submit"
+                    class="rounded-xl bg-zinc-950 px-6 py-2.5 font-semibold text-white dark:bg-white dark:text-zinc-950">
+                    Upload Images
+                </button>
+            </form>
+        @endif
+
+        {{-- Gallery Count --}}
+        <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold">
+                Product Images
+            </h2>
+
+            <span class="text-sm text-zinc-500">
+                {{ $images->count() }} Images
+            </span>
+        </div>
+
+        {{-- Image Listing --}}
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+            @forelse($images as $image)
+
+                <div
+                    class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+
+                    <div class="relative bg-zinc-100 dark:bg-zinc-800">
+
+                        <img src="{{ asset('storage/' . $image->image) }}"
+                            alt="{{ $image->alt_text ?: $product->name }}" class="h-56 w-full object-contain"
+                            loading="lazy">
+
+                        @if ($product->featured_image === $image->image)
+                            <span
+                                class="absolute left-3 top-3 rounded-lg bg-green-600 px-3 py-1 text-xs font-semibold text-white">
+                                Featured
                             </span>
-
-                            <input
-                                type="text"
-                                name="alt_text"
-                                value="{{ $image->alt_text }}"
-                                @disabled(!$canEdit)
-                                class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800"
-                            >
-                        </label>
-
-                        <label class="block space-y-1">
-                            <span class="text-xs text-zinc-500">
-                                Sort Order
-                            </span>
-
-                            <input
-                                type="number"
-                                name="sort_order"
-                                min="0"
-                                value="{{ $image->sort_order }}"
-                                @disabled(!$canEdit)
-                                required
-                                class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800"
-                            >
-                        </label>
-
-                        @if($canEdit)
-                            <button
-                                type="submit"
-                                class="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium dark:border-zinc-700"
-                            >
-                                Update Details
-                            </button>
                         @endif
-                    </form>
 
-                    @if($canEdit)
-                        <div class="flex flex-wrap gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-700">
+                    </div>
 
-                            @if($product->featured_image !== $image->image)
-                                <form
-                                    method="POST"
-                                    action="{{ route('businesses.products.gallery.featured', [$business, $product, $image]) }}"
-                                >
+                    <div class="space-y-4 p-4">
+
+                        <form method="POST"
+                            action="{{ route('businesses.products.gallery.update', [$business, $product, $image]) }}"
+                            class="space-y-3">
+                            @csrf
+                            @method('PUT')
+
+                            <label class="block space-y-1">
+                                <span class="text-xs text-zinc-500">
+                                    Alt Text
+                                </span>
+
+                                <input type="text" name="alt_text" value="{{ $image->alt_text }}"
+                                    @disabled(!$canEdit)
+                                    class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800">
+                            </label>
+
+                            <label class="block space-y-1">
+                                <span class="text-xs text-zinc-500">
+                                    Sort Order
+                                </span>
+
+                                <input type="number" name="sort_order" min="0" value="{{ $image->sort_order }}"
+                                    @disabled(!$canEdit) required
+                                    class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800">
+                            </label>
+
+                            @if ($canEdit)
+                                <button type="submit"
+                                    class="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium dark:border-zinc-700">
+                                    Update Details
+                                </button>
+                            @endif
+                        </form>
+
+                        @if ($canEdit)
+                            <div class="flex flex-wrap gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-700">
+
+                                @if ($product->featured_image !== $image->image)
+                                    <form method="POST"
+                                        action="{{ route('businesses.products.gallery.featured', [$business, $product, $image]) }}">
+                                        @csrf
+
+                                        <button type="submit"
+                                            class="rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white">
+                                            Set Featured
+                                        </button>
+                                    </form>
+                                @endif
+
+                                <form method="POST"
+                                    action="{{ route('businesses.products.gallery.destroy', [$business, $product, $image]) }}"
+                                    onsubmit="return confirm('Delete this product image?')">
                                     @csrf
+                                    @method('DELETE')
 
-                                    <button
-                                        type="submit"
-                                        class="rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white"
-                                    >
-                                        Set Featured
+                                    <button type="submit"
+                                        class="rounded-xl border border-red-300 px-3 py-2 text-xs font-semibold text-red-600 dark:border-red-900">
+                                        Delete Image
                                     </button>
                                 </form>
-                            @endif
 
-                            <form
-                                method="POST"
-                                action="{{ route('businesses.products.gallery.destroy', [$business, $product, $image]) }}"
-                                onsubmit="return confirm('Delete this product image?')"
-                            >
-                                @csrf
-                                @method('DELETE')
+                            </div>
+                        @endif
 
-                                <button
-                                    type="submit"
-                                    class="rounded-xl border border-red-300 px-3 py-2 text-xs font-semibold text-red-600 dark:border-red-900"
-                                >
-                                    Delete Image
-                                </button>
-                            </form>
-
-                        </div>
-                    @endif
-
+                    </div>
                 </div>
-            </div>
 
-        @empty
-            <div class="col-span-full rounded-2xl border border-dashed border-zinc-300 p-10 text-center text-zinc-500 dark:border-zinc-700">
-                No gallery images uploaded yet.
-            </div>
-        @endforelse
+            @empty
+                <div
+                    class="col-span-full rounded-2xl border border-dashed border-zinc-300 p-10 text-center text-zinc-500 dark:border-zinc-700">
+                    No gallery images uploaded yet.
+                </div>
+            @endforelse
+
+        </div>
 
     </div>
 
-</div>
+    <script>
+        (function() {
+            const input = document.getElementById('product-gallery-upload');
+            const preview = document.getElementById('gallery-upload-preview');
 
-<script>
-(function () {
-    const input = document.getElementById('product-gallery-upload');
-    const preview = document.getElementById('gallery-upload-preview');
+            if (!input || !preview || input.dataset.initialized === '1') {
+                return;
+            }
 
-    if (!input || !preview || input.dataset.initialized === '1') {
-        return;
-    }
+            input.dataset.initialized = '1';
 
-    input.dataset.initialized = '1';
+            let previewUrls = [];
 
-    let previewUrls = [];
+            input.addEventListener('change', function() {
+                previewUrls.forEach(url => URL.revokeObjectURL(url));
+                previewUrls = [];
+                preview.replaceChildren();
 
-    input.addEventListener('change', function () {
-        previewUrls.forEach(url => URL.revokeObjectURL(url));
-        previewUrls = [];
-        preview.replaceChildren();
+                const files = Array.from(input.files || []);
 
-        const files = Array.from(input.files || []);
+                if (files.length > 10) {
+                    alert('Maximum 10 images allowed at once.');
+                    input.value = '';
+                    return;
+                }
 
-        if (files.length > 10) {
-            alert('Maximum 10 images allowed at once.');
-            input.value = '';
-            return;
-        }
+                files.forEach(file => {
+                    const url = URL.createObjectURL(file);
+                    previewUrls.push(url);
 
-        files.forEach(file => {
-            const url = URL.createObjectURL(file);
-            previewUrls.push(url);
+                    const image = document.createElement('img');
+                    image.src = url;
+                    image.alt = 'Selected image preview';
+                    image.className =
+                        'h-28 w-full rounded-xl border border-zinc-200 object-contain p-2 dark:border-zinc-700';
 
-            const image = document.createElement('img');
-            image.src = url;
-            image.alt = 'Selected image preview';
-            image.className =
-                'h-28 w-full rounded-xl border border-zinc-200 object-contain p-2 dark:border-zinc-700';
+                    preview.appendChild(image);
+                });
+            });
+        })();
+    </script>
 
-            preview.appendChild(image);
-        });
-    });
-})();
-</script>
-
-@include('products.partials.script')
+    @include('products.partials.script')
 </x-layouts::app>

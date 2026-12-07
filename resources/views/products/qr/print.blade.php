@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>QR Label - {{ $product->name }}</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             font-family: Arial, sans-serif;
@@ -16,7 +18,9 @@
             color: #18181b;
         }
 
-        .toolbar { margin-bottom: 20px; }
+        .toolbar {
+            margin-bottom: 20px;
+        }
 
         .toolbar button {
             padding: 10px 20px;
@@ -57,8 +61,15 @@
             margin: 5px auto;
         }
 
-        .meta { font-size: 11px; margin-top: 5px; }
-        .price { font-size: 16px; font-weight: bold; }
+        .meta {
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+        }
 
         @page {
             size: 65mm 75mm;
@@ -66,9 +77,19 @@
         }
 
         @media print {
-            body { padding: 0; background: white; }
-            .toolbar { display: none; }
-            .label { border: 0; margin: 0; }
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .label {
+                border: 0;
+                margin: 0;
+            }
         }
     </style>
 </head>
@@ -86,20 +107,17 @@
 
         <div class="product">{{ $product->name }}</div>
 
-        <img
-            class="qr"
-            src="{{ asset('storage/' . $product->qr_code) }}"
-            alt="Product QR"
-        >
+        <img class="qr" src="{{ asset('storage/' . $product->qr_code) }}" alt="Product QR">
 
         <div class="meta">
             SKU: {{ $product->sku ?: 'N/A' }}
         </div>
 
         <div class="price">
-            ₹{{ number_format((float)($product->offer_price ?? $product->price), 2) }}
+            ₹{{ number_format((float) ($product->offer_price ?? $product->price), 2) }}
         </div>
     </div>
 
 </body>
+
 </html>

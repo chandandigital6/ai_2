@@ -12,7 +12,6 @@ new class extends Component {
         abort_unless(auth()->user()?->status === 'active' && auth()->user()?->hasRole('super_admin', 'web'), 403);
     }
 
-
     #[\Livewire\Attributes\Locked]
     public $userId = null;
     public $name = '';
@@ -102,13 +101,13 @@ new class extends Component {
     public function delete($id)
     {
         $user = User::findOrFail($id);
-        abort_if($user->hasRole('super_admin', 'web') || (int)$user->id === (int)auth()->id(), 403, 'This account is protected.');
+        abort_if($user->hasRole('super_admin', 'web') || (int) $user->id === (int) auth()->id(), 403, 'This account is protected.');
         abort_if($user->ownedBusinesses()->exists(), 422, 'Transfer business ownership before deleting this account.');
         $user->delete();
 
         session()->flash('success', 'User deleted successfully.');
     }
-    
+
     public function viewAccess($id)
     {
         $user = User::findOrFail($id);
@@ -120,13 +119,9 @@ new class extends Component {
             'account_type_label' => $user->account_type_label,
         ];
 
-        $this->selectedRoles = method_exists($user, 'getRoleNames')
-            ? $user->getRoleNames()->toArray()
-            : [];
+        $this->selectedRoles = method_exists($user, 'getRoleNames') ? $user->getRoleNames()->toArray() : [];
 
-        $this->selectedPermissions = method_exists($user, 'getAllPermissions')
-            ? $user->getAllPermissions()->pluck('name')->unique()->values()->toArray()
-            : [];
+        $this->selectedPermissions = method_exists($user, 'getAllPermissions') ? $user->getAllPermissions()->pluck('name')->unique()->values()->toArray() : [];
 
         $this->viewModal = true;
     }
@@ -149,13 +144,7 @@ new class extends Component {
 
     public function resetForm()
     {
-        $this->reset([
-            'userId',
-            'name',
-            'email',
-            'password',
-            'password_confirmation',
-        ]);
+        $this->reset(['userId', 'name', 'email', 'password', 'password_confirmation']);
 
         $this->resetErrorBag();
     }
@@ -165,11 +154,10 @@ new class extends Component {
         return [
             'users' => User::query()
                 ->with('roles:id,name,guard_name')
-                ->when(in_array($this->accountType, ['personal', 'business'], true), fn ($q) => $q->where('user_type', $this->accountType === 'business' ? 'owner' : 'customer'))
+                ->when(in_array($this->accountType, ['personal', 'business'], true), fn($q) => $q->where('user_type', $this->accountType === 'business' ? 'owner' : 'customer'))
                 ->when($this->search, function ($query) {
                     $query->where(function ($q) {
-                        $q->where('name', 'like', '%' . $this->search . '%')
-                            ->orWhere('email', 'like', '%' . $this->search . '%');
+                        $q->where('name', 'like', '%' . $this->search . '%')->orWhere('email', 'like', '%' . $this->search . '%');
                     });
                 })
                 ->latest()
@@ -206,7 +194,8 @@ new class extends Component {
 
         <div class="mb-4">
             <label for="account-type-filter" class="mb-2 block text-sm font-semibold">Account type</label>
-            <select id="account-type-filter" wire:model.live="accountType" class="w-full rounded-xl border border-slate-300 px-3 py-2 sm:w-60">
+            <select id="account-type-filter" wire:model.live="accountType"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 sm:w-60">
                 <option value="">All account types</option>
                 <option value="personal">Personal</option>
                 <option value="business">Business</option>
@@ -242,7 +231,8 @@ new class extends Component {
 
                             <td class="px-4 py-3">
                                 {{ $user->account_type_label }}
-                                <div class="mt-1 text-xs text-slate-500">{{ $user->roles->pluck('name')->join(', ') ?: 'No role assigned' }}</div>
+                                <div class="mt-1 text-xs text-slate-500">
+                                    {{ $user->roles->pluck('name')->join(', ') ?: 'No role assigned' }}</div>
                             </td>
                             <td class="px-4 py-3">
                                 {{ $user->created_at?->format('d M Y') }}
@@ -251,19 +241,17 @@ new class extends Component {
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-2">
 
-                                    <flux:button size="sm" variant="filled" wire:click="viewAccess({{ $user->id }})">
+                                    <flux:button size="sm" variant="filled"
+                                        wire:click="viewAccess({{ $user->id }})">
                                         View
                                     </flux:button>
                                     <flux:button size="sm" wire:click="edit({{ $user->id }})">
                                         Edit
                                     </flux:button>
 
-                                    <flux:button
-                                        size="sm"
-                                        variant="danger"
+                                    <flux:button size="sm" variant="danger"
                                         wire:click="delete({{ $user->id }})"
-                                        wire:confirm="Are you sure you want to delete this user?"
-                                    >
+                                        wire:confirm="Are you sure you want to delete this user?">
                                         Delete
                                     </flux:button>
                                 </div>
@@ -302,25 +290,23 @@ new class extends Component {
                 <form wire:submit.prevent="{{ $userId ? 'update' : 'store' }}" class="space-y-4">
 
                     <flux:input label="Name" wire:model="name" placeholder="Enter name" />
-                    @error('name') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+                    @error('name')
+                        <p class="text-sm text-red-600">{{ $message }}</p>
+                    @enderror
 
                     <flux:input label="Email" type="email" wire:model="email" placeholder="Enter email" />
-                    @error('email') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+                    @error('email')
+                        <p class="text-sm text-red-600">{{ $message }}</p>
+                    @enderror
 
-                    <flux:input
-                        label="Password"
-                        type="password"
-                        wire:model="password"
-                        placeholder="{{ $userId ? 'Leave blank if unchanged' : 'Enter password' }}"
-                    />
-                    @error('password') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+                    <flux:input label="Password" type="password" wire:model="password"
+                        placeholder="{{ $userId ? 'Leave blank if unchanged' : 'Enter password' }}" />
+                    @error('password')
+                        <p class="text-sm text-red-600">{{ $message }}</p>
+                    @enderror
 
-                    <flux:input
-                        label="Confirm Password"
-                        type="password"
-                        wire:model="password_confirmation"
-                        placeholder="Confirm password"
-                    />
+                    <flux:input label="Confirm Password" type="password" wire:model="password_confirmation"
+                        placeholder="Confirm password" />
 
                     <div class="flex justify-end gap-3 pt-4">
                         <flux:button type="button" wire:click="closeModal">
@@ -348,11 +334,13 @@ new class extends Component {
                         </h2>
                         <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
                             {{ $selectedUser['name'] }} — {{ $selectedUser['email'] }}
-                            <span class="mt-2 block font-semibold">Account type: {{ $selectedUser['account_type_label'] }}</span>
+                            <span class="mt-2 block font-semibold">Account type:
+                                {{ $selectedUser['account_type_label'] }}</span>
                         </p>
                     </div>
 
-                    <button type="button" wire:click="closeViewModal" class="text-2xl text-zinc-500 hover:text-red-600">
+                    <button type="button" wire:click="closeViewModal"
+                        class="text-2xl text-zinc-500 hover:text-red-600">
                         ×
                     </button>
                 </div>

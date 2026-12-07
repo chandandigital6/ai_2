@@ -8,12 +8,12 @@
             </div>
 
             <a href="{{ route('roles.edit', ['current_team' => request()->route('current_team'), 'role' => $role->id]) }}"
-               class="rounded-xl bg-black px-5 py-2 text-sm font-semibold text-white">
+                class="rounded-xl bg-black px-5 py-2 text-sm font-semibold text-white">
                 Edit Role
             </a>
         </div>
 
-        @if(session('success'))
+        @if (session('success'))
             <div class="rounded-xl bg-green-100 px-4 py-3 text-green-700">
                 {{ session('success') }}
             </div>
@@ -28,17 +28,17 @@
                         <span>{{ $permission->name }}</span>
 
                         <form method="POST"
-                              action="{{ route('roles.permissions.remove', [
-                                  'current_team' => request()->route('current_team'),
-                                  'role' => $role->id,
-                                  'permission' => $permission->id
-                              ]) }}"
-                              onsubmit="return confirm('Remove this permission from role?')">
+                            action="{{ route('roles.permissions.remove', [
+                                'current_team' => request()->route('current_team'),
+                                'role' => $role->id,
+                                'permission' => $permission->id,
+                            ]) }}"
+                            onsubmit="return confirm('Remove this permission from role?')">
                             @csrf
                             @method('DELETE')
 
                             <button type="submit"
-                                    class="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+                                class="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
                                 ×
                             </button>
                         </form>
@@ -50,7 +50,7 @@
         </div>
 
         <a href="{{ route('roles.index', ['current_team' => request()->route('current_team')]) }}"
-           class="w-fit rounded-xl bg-neutral-200 px-5 py-2 text-sm font-semibold">
+            class="w-fit rounded-xl bg-neutral-200 px-5 py-2 text-sm font-semibold">
             Back
         </a>
 

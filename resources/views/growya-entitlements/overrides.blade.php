@@ -9,7 +9,8 @@
                     Administration / Business Limits</p>
                 <h1 style="font-size:1.75rem; font-weight:700; margin:0.25rem 0;">Business plan overrides</h1>
                 <p style="color:#64748b; margin:0;">Assign custom quotas or toggle features for
-                    <strong>{{ $business->name }}</strong>.</p>
+                    <strong>{{ $business->name }}</strong>.
+                </p>
             </div>
             <div style="display:flex; gap:0.5rem;">
                 <a class="g-btn g-btn-secondary" href="{{ route('growya.entitlements.usage', $business) }}"
@@ -126,7 +127,8 @@
                         <div
                             style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; font-size:0.8rem; margin-top:0.75rem;">
                             <div><span style="color:#64748b;">Override value:</span>
-                                <strong>{{ $override->value }}</strong></div>
+                                <strong>{{ $override->value }}</strong>
+                            </div>
                             <div><span style="color:#64748b;">Expires:</span>
                                 {{ $override->expires_at ? \Carbon\Carbon::parse($override->expires_at)->format('d M Y, h:i A') : 'Permanent' }}
                             </div>

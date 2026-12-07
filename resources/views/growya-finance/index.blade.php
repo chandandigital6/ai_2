@@ -36,7 +36,8 @@
         <div class="grid gap-5 lg:grid-cols-2">
             <section class="rounded-xl border p-5">
                 <h2 class="mb-4 font-bold">Add Income / Expense</h2>
-                <form method="POST" action="{{ route('growya.finance.store', $business->id) }}" class="grid gap-3">@csrf
+                <form method="POST" action="{{ route('growya.finance.store', $business->id) }}" class="grid gap-3">
+                    @csrf
                     <select name="kind" required class="rounded-lg border p-2">
                         <option value="expense">Expense</option>
                         <option value="income">Other Income</option>

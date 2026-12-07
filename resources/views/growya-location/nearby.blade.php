@@ -185,14 +185,16 @@
         <form class="near-panel" method="GET" action="{{ route('growya.nearby.index') }}" id="near-search">
             <div class="near-fields">
                 <label>Search
-                    <input name="q" maxlength="120" value="{{ request('q') }}" placeholder="Business or category">
+                    <input name="q" maxlength="120" value="{{ request('q') }}"
+                        placeholder="Business or category">
                 </label>
 
                 <label>Category
                     <select name="category">
                         <option value="">All categories</option>
                         @foreach ($categories as $c)
-                            <option value="{{ $c->slug }}" @selected(request('category') === $c->slug)>{{ $c->name }}</option>
+                            <option value="{{ $c->slug }}" @selected(request('category') === $c->slug)>{{ $c->name }}
+                            </option>
                         @endforeach
                     </select>
                 </label>
@@ -201,7 +203,8 @@
                     <select name="state_id" id="near-state">
                         <option value="">All states</option>
                         @foreach ($states as $state)
-                            <option value="{{ $state->id }}" @selected((string) request('state_id') === (string) $state->id)>{{ $state->name }}</option>
+                            <option value="{{ $state->id }}" @selected((string) request('state_id') === (string) $state->id)>{{ $state->name }}
+                            </option>
                         @endforeach
                     </select>
                 </label>
@@ -229,7 +232,8 @@
                 <label>Radius
                     <select name="radius">
                         @foreach ([5, 10, 25, 50] as $r)
-                            <option value="{{ $r }}" @selected((int) request('radius', 25) === $r)>{{ $r }} km</option>
+                            <option value="{{ $r }}" @selected((int) request('radius', 25) === $r)>{{ $r }} km
+                            </option>
                         @endforeach
                     </select>
                 </label>
@@ -237,7 +241,8 @@
                 <label>Sort
                     <select name="sort">
                         @foreach (['nearest' => 'Nearest', 'newest' => 'Newest', 'popular' => 'Popular'] as $value => $label)
-                            <option value="{{ $value }}" @selected(request('sort', 'nearest') === $value)>{{ $label }}</option>
+                            <option value="{{ $value }}" @selected(request('sort', 'nearest') === $value)>{{ $label }}
+                            </option>
                         @endforeach
                     </select>
                 </label>
@@ -268,10 +273,14 @@
             @forelse ($businesses as $business)
                 @php
                     $nearPromotion = $paidPromotions[$business->id] ?? null;
-                    $nearUrl = $nearPromotion ? route('growya.promotions.click',$nearPromotion) : route('public.business.home',$business->slug);
+                    $nearUrl = $nearPromotion
+                        ? route('growya.promotions.click', $nearPromotion)
+                        : route('public.business.home', $business->slug);
                 @endphp
                 <article class="near-card">
-                    @if($business->is_sponsored)<span class="g-badge g-tone-amber">Sponsored</span>@endif
+                    @if ($business->is_sponsored)
+                        <span class="g-badge g-tone-amber">Sponsored</span>
+                    @endif
                     <h3><a href="{{ $nearUrl }}">{{ $business->name }}</a></h3>
 
                     <p class="near-meta">
@@ -280,7 +289,8 @@
                     </p>
 
                     @if ($geo && $business->distance_km !== null)
-                        <span class="near-distance">{{ number_format((float) $business->distance_km, 1) }} km away</span>
+                        <span class="near-distance">{{ number_format((float) $business->distance_km, 1) }} km
+                            away</span>
                     @endif
 
                     @if ($business->address)
@@ -332,7 +342,8 @@
                     document.getElementById('near-lng').value = p.coords.longitude.toFixed(6);
                     msg.textContent = 'Location mil gayi. Ab "Search businesses" dabao.';
                 }, () => {
-                    msg.textContent = 'Location access nahi mila. Coordinates haath se bhi daal sakte ho.';
+                    msg.textContent =
+                        'Location access nahi mila. Coordinates haath se bhi daal sakte ho.';
                 }, {
                     enableHighAccuracy: false,
                     timeout: 12000
