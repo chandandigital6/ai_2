@@ -13,6 +13,7 @@ Route::prefix('v1')->group(function () {
     Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('api.v1.auth.register');
     Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('api.v1.auth.login');
     Route::middleware(['auth:sanctum', EnsureActiveAccount::class, RequireGrowyaToken::class])->group(function () {
+        Route::get('businesses/{business}/setup-progress', [\App\Http\Controllers\BusinessController::class, 'setupProgress'])->middleware('throttle:60,1')->name('api.v1.businesses.setup-progress');
         Route::get('business-places/suggest', [\App\Http\Controllers\GooglePlacesController::class, 'suggest'])->middleware('throttle:60,1')->name('api.v1.places.suggest');
         Route::get('business-places/search', [\App\Http\Controllers\GooglePlacesController::class, 'search'])->middleware('throttle:20,1')->name('api.v1.places.search');
         Route::get('business-places/details', [\App\Http\Controllers\GooglePlacesController::class, 'details'])->middleware('throttle:20,1')->name('api.v1.places.details');

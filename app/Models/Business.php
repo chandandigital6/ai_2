@@ -42,6 +42,11 @@ class Business extends Model
         ];
     }
 
+    public function latestKycSubmission()
+    {
+        return $this->hasOne(GrowyaKycSubmission::class)->latestOfMany();
+    }
+
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');

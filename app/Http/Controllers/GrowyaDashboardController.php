@@ -61,11 +61,17 @@ class GrowyaDashboardController extends Controller
 
         // User who owns only a pending business is still a customer until approval.
         if (! $business) {
+            $applications = \App\Services\BusinessSetupProgressService::prepare(Business::where('owner_id', $user->id)->latest('id')->limit(8))->get();
+            $setups = $applications->mapWithKeys(fn ($item) => [
+                $item->id => app(\App\Services\BusinessSetupProgressService::class)->forBusiness($item, $user),
+            ])->all();
+            $applications->each(fn ($item) => $item->unsetRelation('latestKycSubmission'));
             return view('growya-dashboards.customer', [
                 'ordersCount' => Order::where('customer_id', $user->id)->count(),
                 'followingCount' => BusinessFollower::where('user_id', $user->id)->count(),
                 'reviewsCount' => Review::where('user_id', $user->id)->count(),
-                'businesses' => Business::where('owner_id', $user->id)->latest('id')->limit(8)->get(),
+                'businesses' => $applications,
+                'setups' => $setups,
                 'recentOrders' => Order::with('business:id,name')->where('customer_id', $user->id)->latest('id')->limit(5)->get(),
             ]);
         }
@@ -99,9 +105,11 @@ class GrowyaDashboardController extends Controller
             ->whereDate('appointment_date', '>=', now()->toDateString())
             ->with('service:id,name')->orderBy('appointment_date')->orderBy('appointment_time')->limit(5)->get() : collect();
 
+        $setup = app(\App\Services\BusinessSetupProgressService::class)->forBusiness($business, $user);
+        $business->unsetRelation('latestKycSubmission');
         return view('growya-dashboards.owner', compact(
             'businesses', 'business', 'stats', 'recentOrders', 'recentEnquiries',
-            'upcomingAppointments', 'canProducts', 'canServices', 'canOrders', 'canStaff', 'canOverview', 'workspaceRole'
+            'setup', 'upcomingAppointments', 'canProducts', 'canServices', 'canOrders', 'canStaff', 'canOverview', 'workspaceRole'
         ));
     }
 

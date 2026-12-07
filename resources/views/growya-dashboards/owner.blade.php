@@ -50,6 +50,7 @@
                 </div>
             </div>
         </section>
+        @include('businesses.partials.setup-progress', ['setup' => $setup ?? null])
         <section class="g-stats" aria-label="Business statistics">
             @if ($canProducts)
                 <x-growya.stat label="Products" :value="number_format($stats['products'])" note="In your product catalogue" icon="box"

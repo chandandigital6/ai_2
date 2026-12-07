@@ -47,7 +47,19 @@ class BusinessAccessService
         $isOwner = (int) $business->owner_id === (int) $user->id;
         $isApplicationPermission = in_array($permission, ['business.view', 'business.update', 'staff.view', 'staff.manage', 'categories.view', 'categories.manage', 'attributes.view', 'attributes.manage', 'documents.view', 'documents.manage'], true);
 
-        // Pending or rejected businesses are application-only, not operational.
+        // Owners can prepare their own pending catalogue and profile before review.
+        // Operational permissions (orders, payments, delivery, CRM) remain approval-gated.
+        $isOwnerSetup = $isOwner && $business->verification_status === 'pending'
+            && in_array($permission, [
+                'products.view', 'products.create', 'products.update', 'products.delete',
+                'services.view', 'services.create', 'services.update', 'services.delete',
+                'gallery.view', 'gallery.manage', 'business.hours.manage', 'business.social.manage',
+            ], true);
+        if ($isOwnerSetup) {
+            return true;
+        }
+
+        // Staff and rejected applications keep their existing access rules.
         if ($business->verification_status !== 'approved' && ! $isApplicationPermission) {
             return false;
         }

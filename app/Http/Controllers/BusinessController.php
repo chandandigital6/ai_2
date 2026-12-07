@@ -182,7 +182,17 @@ class BusinessController extends Controller
             'socialLinks',
         ]);
 
-        return view('businesses.show', compact('business'));
+        $setup = app(\App\Services\BusinessSetupProgressService::class)->forBusiness($business, auth()->user());
+        $business->unsetRelation('latestKycSubmission');
+        return view('businesses.show', compact('business', 'setup'));
+    }
+
+    public function setupProgress(Request $request, Business $business)
+    {
+        Gate::authorize('view', $business);
+        $setup = app(\App\Services\BusinessSetupProgressService::class)->forBusiness($business, $request->user());
+        abort_unless($setup, 403);
+        return response()->json(['data' => $setup])->header('Cache-Control', 'private, no-store');
     }
 
     public function edit(Business $business)
